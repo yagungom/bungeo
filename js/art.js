@@ -192,10 +192,10 @@ export function drawCustomer(ctx, c, x, y, r, mood = 'wait', t = 0) {
   y += bob;
   const art = ART.people[c.key];
   if (art) {
-    // 그림 손님: 머리 위(y - 1.35r)부터 몸 아래(y + 2.3r)까지. 기분은 움직임·색으로
+    // 그림 손님: 상반신 전체가 계산대(y + 1.1r) 위로 보이게. 기분은 움직임·색으로
     const hop = mood === 'happy' ? -Math.abs(Math.sin(t * 8)) * r * 0.25 : 0;
-    if (mood === 'sad') { ctx.filter = 'saturate(0.45) brightness(0.92)'; ctx.translate(x, y + r * 2.3); ctx.rotate(-0.06); ctx.translate(-x, -(y + r * 2.3)); }
-    drawFrame(ctx, art, x, y + r * 2.3 + hop, r * 2.9, r * 3.65, { anchor: 'bottom' });
+    if (mood === 'sad') { ctx.filter = 'saturate(0.45) brightness(0.92)'; ctx.translate(x, y + r * 1.25); ctx.rotate(-0.06); ctx.translate(-x, -(y + r * 1.25)); }
+    drawFrame(ctx, art, x, y + r * 1.25 + hop, r * 3.1, r * 3.3, { anchor: 'bottom' });
     ctx.filter = 'none';
     if (mood === 'sad') { ctx.beginPath(); ctx.ellipse(x + r * 0.75, y - r * 0.55, r * 0.13, r * 0.2, 0, 0, TAU); ctx.fillStyle = '#7fc8ff'; ctx.fill(); }
     if (mood === 'think') { ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2b2140'; ctx.lineWidth = Math.max(1.5, r * 0.05); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + r * (0.9 + i * 0.28), y - r * (1.1 + i * 0.25), r * (0.08 + i * 0.04), 0, TAU); ctx.fill(); ctx.stroke(); } }

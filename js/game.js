@@ -665,7 +665,7 @@ export class Game {
     const c = list[0];
     if (c) {
       const slide = (1 - c.enter) * r.w * 0.5 + (c.out ? (1.6 - Math.max(0, c.leaving)) * r.w * 0.5 : 0);
-      const x = r.x + r.w * 0.2 - slide, y = counterY - headR * 1.1;
+      const x = Math.max(r.x + r.w * 0.2, r.x + headR * 1.45) - slide, y = counterY - headR * 1.1;
       drawCustomer(ctx, c.c, x, y, headR, c.mood, this.t);
       if (!c.out || c.leaving > 0.4) this._bubble(c, r, x + headR * 1.25, r.y + r.h * 0.13, r.x + r.w * 0.97 - (x + headR * 1.25), counterY - r.y - r.h * 0.17, headR);
       if (this.mode.patience && !c.out) this._patience(c, x - headR, y - headR * 1.55, headR * 2, u * 1.6);

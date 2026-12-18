@@ -60,7 +60,7 @@ export class Game {
     this.sel = 'red';
     this.introT = 0;
     this.prompted = {};
-    this.flipAnim = 0; this.closeAnim = 0;
+    this.flipAnim = 0; this.closeAnim = 0; this.openAnim = 0;
     this.usedCust = [];
     this.greeted = null;
     this.startedAt = 0;
@@ -231,7 +231,7 @@ export class Game {
   openMold(by = 'tap') {
     const m = this.mold;
     if (this.state !== 'play' || !m.closed) return false;
-    m.closed = false;
+    m.closed = false; this.openAnim = 1;
     this.sound.sizzle(false);
     this.sound.clang(true);
     // 닫자마자 연 건 실수로 보고 그냥 열기
@@ -380,6 +380,7 @@ export class Game {
     this.t += dt;
     this.flipAnim = Math.max(0, this.flipAnim - dt * 3);
     this.closeAnim = Math.max(0, this.closeAnim - dt * 4);
+    this.openAnim = Math.max(0, this.openAnim - dt * 4);
     for (const f of this.fx) f.t += dt;
     this.fx = this.fx.filter((f) => f.t < f.life);
     if (this.state === 'intro') {
@@ -491,23 +492,36 @@ export class Game {
     this.L = L0;
   }
 
+  // 틀 = 경첩으로 이어진 두 쪽. 오른쪽(바닥 틀)에 반죽·소, 왼쪽(뚜껑 틀)을 접어 덮어요.
+  //  세로·정사각 화면(폴드 펼침)에서는 경첩이 화면 한가운데 = 폰 접는 선
   _moldGrid() {
-    const r = this.L.mold, n = this.mold.slots.length;
-    const handleW = r.w * 0.11;
-    const area = { x: r.x + r.w * 0.04, y: r.y + r.h * 0.08, w: r.w * 0.92 - handleW, h: r.h * 0.84 };
-    let cols, rows;
-    const wide = area.w / area.h;
-    if (n === 4) { if (wide > 2.6) { cols = 4; rows = 1; } else { cols = 2; rows = 2; } }
-    else { if (wide > 1.4) { cols = 4; rows = 2; } else { cols = 3; rows = 3; } }
-    const cw = area.w / cols, ch = area.h / rows;
-    const s = Math.min(cw * 0.92, ch * (this.mold.bread === 'gyeran' ? 1.35 : this.mold.bread === 'gukhwa' ? 1 : 1.75));
-    return { area, cols, rows, cw, ch, s, handle: { x: area.x + area.w + r.w * 0.01, y: r.y + r.h * 0.2, w: handleW, h: r.h * 0.6 } };
+    const r = this.L.mold, n = this.mold.slots.length, u = this.L.u;
+    const hingeX = r.x + r.w / 2;
+    const gap = Math.max(u * 2.2, r.w * 0.025);
+    const handleW = Math.min(r.w * 0.06, u * 6);
+    const padY = r.h * 0.08;
+    const plateW = r.w / 2 - gap / 2 - handleW - r.w * 0.015;
+    const right = { x: hingeX + gap / 2, y: r.y + padY, w: plateW, h: r.h - padY * 2 };
+    const left = { x: hingeX - gap / 2 - plateW, y: right.y, w: plateW, h: right.h };
+    const ratio = this.mold.bread === 'gyeran' ? 1.35 : this.mold.bread === 'gukhwa' ? 1 : 1.75;
+    let best = null;
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const cw = (right.w - u) / cols, ch = (right.h - u) / rows;
+      const sz = Math.min(cw * 0.9, ch * ratio * 0.95);
+      if (!best || sz > best.s) best = { cols, rows, cw, ch, s: sz };
+    }
+    const inner = { x: right.x + u / 2, y: right.y + u / 2 };
+    return { hingeX, gap, left, right, area: right, inner, ...best,
+      handle: { x: left.x - handleW - r.w * 0.012, y: r.y + r.h * 0.25, w: handleW, h: r.h * 0.5 } };
   }
   _slotPos(i) {
     const g = this._moldGrid();
     const c = i % g.cols, rI = Math.floor(i / g.cols);
-    return { x: g.area.x + (c + 0.5) * g.cw, y: g.area.y + (rI + 0.5) * g.ch, s: g.s };
+    return { x: g.inner.x + (c + 0.5) * g.cw, y: g.inner.y + (rI + 0.5) * g.ch, s: g.s };
   }
+  // 왼쪽 뚜껑 틀에서 같은 칸 (경첩 기준 거울)
+  _mirrorX(x) { const h = this._moldGrid().hingeX; return 2 * h - x; }
 
   // ───────── 입력 ─────────
   _bindInput() {
@@ -554,7 +568,14 @@ export class Game {
     if (this.state !== 'play') return;
     const L0 = this.L;
     const down = dy > 0 && Math.abs(dy) > Math.abs(dx);
-    if (this.folded || (this.mold.closed && this._in(L0.mold, x, y))) { if (down || Math.abs(dx) > Math.abs(dy)) this.flip('swipe'); return; }
+    const horiz = Math.abs(dx) > Math.abs(dy);
+    if (this.folded) { this.flip('swipe'); return; }
+    if (this._in(L0.mold, x, y)) {
+      const m = this.mold;
+      if (m.closed) { if (horiz && dx < 0) this.openMold('swipe'); else if (!horiz) this.flip('swipe'); }
+      else if (horiz && dx > 0) this.closeMold('swipe');
+      return;
+    }
     if (this._in(L0.bag, x, y)) {
       if (down) this.pack();
       else if (this.bag.packed) this.give();
@@ -736,49 +757,67 @@ export class Game {
     else this._button('give', { x, y, w, h: btnH }, '🤲 손님께 드리기', () => this.give(), { color: '#ff9eb5' });
   }
 
+  _plate(a, u) {
+    const ctx = this.ctx;
+    rr(ctx, a.x - u, a.y - u, a.w + u * 2, a.h + u * 2, u * 2.5);
+    ctx.fillStyle = '#44444f'; ctx.fill(); ctx.lineWidth = Math.max(2, u * 0.6); ctx.strokeStyle = '#1d1d24'; ctx.stroke();
+  }
   _drawMold(r) {
     const ctx = this.ctx, u = this.L.u, m = this.mold, g = this._moldGrid();
     // 화덕
     ctx.fillStyle = '#3a2a22'; ctx.fillRect(r.x, r.y, r.w, r.h);
-    // 불꽃
     for (let i = 0; i < 9; i++) {
       const fx = r.x + r.w * (0.08 + i * 0.1), fy = r.y + r.h, fh = r.h * 0.08 * (1 + 0.4 * Math.sin(this.t * 9 + i * 2));
       ctx.beginPath(); ctx.moveTo(fx - u * 1.2, fy); ctx.quadraticCurveTo(fx, fy - fh * 2, fx + u * 1.2, fy); ctx.fillStyle = m.closed ? '#ff8a3d' : '#ff6b3d88'; ctx.fill();
     }
-    // 틀 판
+    const H = g.hingeX;
+    // 경첩 (폰 접는 선)
+    ctx.fillStyle = '#26262e'; ctx.fillRect(H - g.gap / 2, g.right.y + g.right.h * 0.12, g.gap, g.right.h * 0.76);
+    for (const k of [0.25, 0.5, 0.75]) { const hy = g.right.y + g.right.h * k; rr(ctx, H - g.gap * 0.7, hy - u * 1.6, g.gap * 1.4, u * 3.2, u); ctx.fillStyle = '#8b8b98'; ctx.fill(); ctx.strokeStyle = '#1d1d24'; ctx.lineWidth = Math.max(1.5, u * 0.4); ctx.stroke(); }
+    // 바닥 틀 (오른쪽)
     const squash = m.closed ? 1 - Math.sin(this.flipAnim * Math.PI) * 0.85 : 1;
     ctx.save();
-    const cx = g.area.x + g.area.w / 2, cy = g.area.y + g.area.h / 2;
-    ctx.translate(cx, cy); ctx.scale(1, squash); ctx.translate(-cx, -cy);
-    rr(ctx, g.area.x - u, g.area.y - u, g.area.w + u * 2, g.area.h + u * 2, u * 3);
-    ctx.fillStyle = '#44444f'; ctx.fill(); ctx.lineWidth = Math.max(2, u * 0.6); ctx.strokeStyle = '#1d1d24'; ctx.stroke();
-    if (!m.closed) {
-      m.slots.forEach((sl, i) => {
-        const p = this._slotPos(i);
-        drawCavity(ctx, m.bread, p.x, p.y, p.s);
-        if (sl.s === 'batter') drawBread(ctx, m.bread, p.x, p.y, p.s * 0.96, { raw: true, filling: sl.f, outline: false });
-        this.regions.push({ x: p.x - g.cw / 2, y: p.y - g.ch / 2, w: g.cw, h: g.ch, id: `slot${i}`, fn: () => this.tapSlot(i) });
-      });
-    } else {
-      // 닫힌 뚜껑: 무늬 + 김 + 굽기 막대
-      rr(ctx, g.area.x - u * 0.4, g.area.y - u * 0.4, g.area.w + u * 0.8, g.area.h + u * 0.8, u * 3);
-      ctx.fillStyle = '#55555f'; ctx.fill();
-      m.slots.forEach((sl, i) => {
-        const p = this._slotPos(i);
-        ctx.save(); ctx.globalAlpha = 0.35; drawCavity(ctx, m.bread, p.x, p.y, p.s * 0.9); ctx.restore();
-        if (sl.s === 'batter') drawSteam(ctx, p.x, p.y - p.s * 0.1, p.s * 0.6, this.t + i * 0.3, 0.5);
-      });
-    }
+    const cy = g.right.y + g.right.h / 2;
+    ctx.translate(0, cy); ctx.scale(1, squash); ctx.translate(0, -cy);
+    this._plate(g.right, u);
+    m.slots.forEach((sl, i) => {
+      const p = this._slotPos(i);
+      drawCavity(ctx, m.bread, p.x, p.y, p.s);
+      if (!m.closed && sl.s === 'batter') drawBread(ctx, m.bread, p.x, p.y, p.s * 0.96, { raw: true, filling: sl.f, outline: false });
+      if (!m.closed) this.regions.push({ x: p.x - g.cw / 2, y: p.y - g.ch / 2, w: g.cw, h: g.ch, id: `slot${i}`, fn: () => this.tapSlot(i) });
+    });
     ctx.restore();
-    if (m.closed) this._closedOverlay(g.area);
-    // 손잡이 (두 번 톡 = 닫기·열기)
+    // 뚜껑 틀 (왼쪽): 열림 = 왼쪽에 거울처럼 / 닫힘 = 오른쪽 위에 덮임 / 사이 = 경첩 따라 돌아감
+    let k = m.closed ? 1 - this.closeAnim : this.openAnim; // 0 = 다 열림, 1 = 다 닫힘
+    if (m.closed && this.closeAnim === 0) k = 1;
+    const sx = Math.cos(k * Math.PI); // 1 → -1 (경첩 기준 뒤집힘)
+    ctx.save();
+    ctx.translate(H, cy); ctx.scale(sx, m.closed ? squash : 1); ctx.translate(-H, -cy);
+    this._plate(g.left, u);
+    const lidSide = sx < 0; // 뒤집혀 덮인 쪽 = 뚜껑 바깥면
+    m.slots.forEach((sl, i) => {
+      const p = this._slotPos(i), mx = this._mirrorX(p.x);
+      if (lidSide) {
+        ctx.save(); ctx.globalAlpha = 0.35; drawCavity(ctx, m.bread, mx, p.y, p.s * 0.9); ctx.restore();
+      } else {
+        ctx.save(); ctx.translate(mx, p.y); ctx.scale(-1, 1); drawCavity(ctx, m.bread, 0, 0, p.s); ctx.restore();
+      }
+    });
+    if (lidSide) { rr(ctx, g.left.x - u * 0.4, g.left.y - u * 0.4, g.left.w + u * 0.8, g.left.h + u * 0.8, u * 2.5); ctx.fillStyle = 'rgba(85,85,95,0.55)'; ctx.fill(); }
+    ctx.restore();
+    if (m.closed && k >= 1) m.slots.forEach((sl, i) => { const p = this._slotPos(i); if (sl.s === 'batter') drawSteam(ctx, p.x, p.y - p.s * 0.1, p.s * 0.6, this.t + i * 0.3, 0.5); });
+    // 빈 왼쪽(닫혔을 때): 굽기 막대 / 열렸을 때: 덮는 방향 안내
+    if (m.closed) this._closedOverlay({ x: r.x + r.w * 0.04, y: g.left.y, w: g.left.x + g.left.w - r.x - r.w * 0.04, h: g.left.h });
+    else if (m.slots.some((s) => s.s === 'batter') && m.slots.every((s) => s.s !== 'batter' || s.f)) {
+      const ay = g.left.y - u * 0.2, ax = H, bob = Math.sin(this.t * 5) * u * 0.8;
+      this._text(this.foldReady ? '접어서 덮어요 ⤵' : '덮어요 ⤵', ax + bob, ay, Math.min(u * 3.6, g.right.h * 0.12), { color: '#ffd23f', stroke: INK });
+    }
+    // 손잡이 (뚜껑 틀 바깥쪽, 두 번 톡 = 덮기·열기)
     const h = g.handle;
     rr(ctx, h.x, h.y, h.w, h.h, h.w * 0.4); ctx.fillStyle = '#8a5a3a'; ctx.fill(); ctx.lineWidth = Math.max(2, u * 0.5); ctx.strokeStyle = INK; ctx.stroke();
     for (let i = 1; i < 4; i++) { ctx.fillStyle = '#6e452c'; ctx.fillRect(h.x + h.w * 0.2, h.y + h.h * i / 4 - 1.5, h.w * 0.6, 3); }
-    const hint = this.kid ? '톡' : '톡톡';
-    this._text(hint, h.x + h.w / 2, h.y - u * 2, Math.min(h.w * 0.42, u * 3), { color: '#ffd23f' });
+    this._text(this.kid ? '톡' : '톡톡', h.x + h.w / 2, h.y - u * 2, Math.min(h.w * 0.6, u * 3), { color: '#ffd23f' });
     this.regions.push({ ...h, x: h.x - u * 2, w: h.w + u * 4, id: 'handle', fn: () => { if (this.kid) this.toggleMold('tap'); else this._doubleTapHandle(); } });
-    // 틀 바꾸기 안내 / 계란빵은 안 뒤집음
   }
   _doubleTapHandle() {
     const lt = this.lastTap, now = performance.now();
@@ -879,16 +918,16 @@ export class Game {
     if (m.closed) {
       const v = this.cookNow(), b = BREADS[m.bread];
       if (v < RULES.GOOD_LO) return '지글지글… 막대가 초록에 올 때까지 기다려요';
-      if (b.flip && m.flips === 0) return '초록이에요! 폰을 휙 뒤집어요 (틀을 아래로 쓸어도 돼요)';
-      return fold ? '다 익었어요! 폰을 쫙 펴서 꺼내요' : '다 익었어요! 손잡이를 톡톡 눌러 열어요';
+      if (b.flip && m.flips === 0) return '초록이에요! 폰을 휙 뒤집어요 (틀을 위아래로 쓸어도 돼요)';
+      return fold ? '다 익었어요! 폰을 쫙 펴서 꺼내요' : '다 익었어요! 손잡이를 톡톡 (또는 왼쪽으로 쓱) 열어요';
     }
     const batter = m.slots.filter((s) => s.s === 'batter');
-    if (batter.some((s) => !s.f)) return '소를 고르고 반죽 위를 톡! (한 번 더 누르면 한꺼번에)';
-    if (batter.length) return fold ? '폰을 접어서 틀을 닫아요!' : '손잡이를 톡톡! 틀을 닫아요';
+    if (batter.some((s) => !s.f)) return '소를 고르고 반죽 위를 톡! (소 버튼을 한 번 더 누르면 한꺼번에)';
+    if (batter.length) return fold ? '폰을 접어서 왼쪽 틀로 덮어요!' : '왼쪽 틀을 덮어요! (손잡이 톡톡 / 오른쪽으로 쓱)';
     if (this.bag.packed) return '손님께 드려요! (손님을 톡 해도 돼요)';
     if (this.bag.items.length) return `봉투에 ${this.bag.items.length}개! 다 담았으면 봉투를 접어요`;
     if (this.rack.length) return '구운 빵을 톡! 봉투에 담아요';
-    return '틀 칸을 톡! 반죽을 부어요';
+    return '오른쪽 틀 칸을 톡! 반죽을 부어요';
   }
 
   _drawIntro() {

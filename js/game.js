@@ -1,6 +1,7 @@
 // 맛있는 붕어빵 — 게임 진행·화면 그리기
 //  한 판 = 하루 장사 (아침·점심·오후·저녁·밤 5단계). 손님 주문 → 반죽·소 → 틀 닫기(접기) → 뒤집기 → 열기(펴기) → 봉투에 담기 → 포장 → 건네기
 import { BREADS, FILLINGS, STAGES, RULES, MODES, CUSTOMERS } from './config.js';
+import { drawFrame, fillFrame } from './sprites.js';
 import {
   TAU, clamp, rr, drawBread, drawCavity, drawCustomer, drawBag, drawSky, drawAwning, drawSign, drawDecor,
   drawMeter, drawStar, drawCoin, drawSteam, drawSticker, cookColor,
@@ -864,7 +865,7 @@ export class Game {
     const pw = Math.min(bh * 2.1, r.w * 0.22);
     this._button('pour', { x, y: r.y + pad, w: pw, h: bh }, '반죽', () => this.pourAll(), {
       disabled: closed || !this.mold.slots.some((s) => s.s === 'empty'), color: '#fff8e1',
-      icon: (rc) => { ctx.beginPath(); ctx.arc(rc.x + rc.h * 0.42, rc.y + rc.h * 0.45, rc.h * 0.2, 0, TAU); ctx.fillStyle = '#f8edc8'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); },
+      icon: (rc) => { if (drawFrame(ctx, fillFrame('batter'), rc.x + rc.h * 0.42, rc.y + rc.h * 0.47, rc.h * 0.62, rc.h * 0.62)) return; ctx.beginPath(); ctx.arc(rc.x + rc.h * 0.42, rc.y + rc.h * 0.45, rc.h * 0.2, 0, TAU); ctx.fillStyle = '#f8edc8'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); },
     });
     x += pw + pad;
     // 소
@@ -876,6 +877,8 @@ export class Game {
         on: this.sel === f, disabled: closed,
         icon: (rc) => {
           const ix = narrow ? rc.x + rc.w / 2 : rc.x + rc.h * 0.42;
+          const fa = fillFrame(f);
+          if (fa) { const sz = narrow ? Math.min(rc.h * 0.7, rc.w * 0.8) : rc.h * 0.62; drawFrame(ctx, fa, ix, rc.y + rc.h * 0.47, sz, sz); return; }
           if (f === 'egg') { ctx.beginPath(); ctx.ellipse(ix, rc.y + rc.h * 0.45, rc.h * 0.17, rc.h * 0.22, 0, 0, TAU); ctx.fillStyle = '#fffdf4'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
           else drawSticker(ctx, f, ix, rc.y + rc.h * 0.45, narrow ? Math.min(rc.h * 0.3, rc.w * 0.34) : rc.h * 0.22);
         },

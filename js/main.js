@@ -9,6 +9,7 @@ import { Game } from './game.js';
 import { GameSound } from './sound.js';
 import { Speaker } from './speech.js';
 import { FoldWatch, FlipWatch } from './fold.js';
+import { loadArt } from './sprites.js';
 import { MODES, SHOP_ITEMS } from './config.js';
 
 const params = new URLSearchParams(location.search);
@@ -309,3 +310,6 @@ renderFsButtons();
 applyLayout();
 goTitle();
 if (params.has('test')) window.__bg = { game, settings, fold, flipper, show, startDay, openRanking, openShop, get shop() { return shop; }, set shop(v) { shop = v; } };
+
+// Codex 그림이 있으면 불러와서 씀 (없으면 코드 그림 그대로)
+loadArt();

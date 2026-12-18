@@ -1,5 +1,7 @@
-// 그림: 빵·틀·손님·봉투·가게를 모두 코드로 그려요 (그림 파일 없이도 돌아감)
+// 그림: 빵·틀·손님·봉투·가게를 코드로 그려요 (그림 파일 없이도 돌아감)
+//  Codex 그림(assets/…, sprites.js)이 있으면 빵·손님·포장·장식·배경은 그 그림으로
 import { BREADS, FILLINGS, RULES } from './config.js';
+import { ART, drawFrame, breadFrame, decorFrame } from './sprites.js';
 
 export const TAU = Math.PI * 2;
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -90,10 +92,23 @@ function breadDetails(ctx, bread, cx, cy, s, color) {
 }
 
 // 빵 그리기. opt: cook(굽기 정도), raw(반죽만), filling, sticker(소 표시), glow(딱 좋음 반짝)
+const ART_W = { bungeo: 0.92, ingeo: 0.94, gukhwa: 0.94, gyeran: 0.84 };
 export function drawBread(ctx, bread, cx, cy, s, opt = {}) {
   const { cook = 1, raw = false, filling = null, sticker = true, outline = true, alpha = 1 } = opt;
   ctx.save();
   ctx.globalAlpha *= alpha;
+  const art = !raw && breadFrame(bread);
+  if (art) {
+    // 익은 정도는 밝기로: 덜 익으면 밝고 연하게, 타면 어둡게
+    const f = cook < 0.85 ? `brightness(${(1 + (0.85 - cook) * 0.55).toFixed(2)}) saturate(${Math.max(0.3, 1 - (0.85 - cook) * 0.8).toFixed(2)})`
+      : cook > 1.2 ? `brightness(${Math.max(0.22, 1 - (cook - 1.2) * 1.3).toFixed(2)})` : 'none';
+    ctx.filter = f;
+    drawFrame(ctx, art, cx, cy, s * (ART_W[bread] || 0.92), s * 0.75);
+    ctx.filter = 'none';
+    if (sticker && filling && bread !== 'gyeran') drawSticker(ctx, filling, cx - s * 0.02, cy - s * (bread === 'gukhwa' ? 0 : 0.02), s * (bread === 'gukhwa' ? 0.2 : 0.17));
+    ctx.restore();
+    return;
+  }
   const fill = raw ? '#f8edc8' : cookColor(cook);
   // 그림자
   ctx.save(); ctx.translate(s * 0.02, s * 0.04); breadPath(ctx, bread, cx, cy, s); ctx.fillStyle = 'rgba(40,20,10,0.25)'; ctx.fill(); ctx.restore();
@@ -175,6 +190,18 @@ export function drawCustomer(ctx, c, x, y, r, mood = 'wait', t = 0) {
   ctx.save();
   const bob = Math.sin(t * 2.2) * r * 0.03;
   y += bob;
+  const art = ART.people[c.key];
+  if (art) {
+    // 그림 손님: 머리 위(y - 1.35r)부터 몸 아래(y + 2.3r)까지. 기분은 움직임·색으로
+    const hop = mood === 'happy' ? -Math.abs(Math.sin(t * 8)) * r * 0.25 : 0;
+    if (mood === 'sad') { ctx.filter = 'saturate(0.45) brightness(0.92)'; ctx.translate(x, y + r * 2.3); ctx.rotate(-0.06); ctx.translate(-x, -(y + r * 2.3)); }
+    drawFrame(ctx, art, x, y + r * 2.3 + hop, r * 2.9, r * 3.65, { anchor: 'bottom' });
+    ctx.filter = 'none';
+    if (mood === 'sad') { ctx.beginPath(); ctx.ellipse(x + r * 0.75, y - r * 0.55, r * 0.13, r * 0.2, 0, 0, TAU); ctx.fillStyle = '#7fc8ff'; ctx.fill(); }
+    if (mood === 'think') { ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2b2140'; ctx.lineWidth = Math.max(1.5, r * 0.05); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + r * (0.9 + i * 0.28), y - r * (1.1 + i * 0.25), r * (0.08 + i * 0.04), 0, TAU); ctx.fill(); ctx.stroke(); } }
+    ctx.restore();
+    return;
+  }
   const ink = '#2b2140';
   ctx.lineWidth = Math.max(2, r * 0.07); ctx.strokeStyle = ink; ctx.lineJoin = 'round';
   // 몸 (옷)
@@ -243,6 +270,7 @@ export function drawCustomer(ctx, c, x, y, r, mood = 'wait', t = 0) {
 // ── 봉투·상자 ── (rect 안에 그림) packed: 0~1 접힌 정도
 export function drawBag(ctx, x, y, w, h, { box = false, packed = 0, items = [], hot = false } = {}) {
   ctx.save();
+  if (packed >= 0.5 && drawFrame(ctx, breadFrame(box ? 'box' : 'bag'), x + w / 2, y + h, w * 1.05, h * 1.05, { anchor: 'bottom' })) { ctx.restore(); return; }
   const ink = '#2b2140';
   ctx.lineWidth = Math.max(2, w * 0.025); ctx.strokeStyle = ink; ctx.lineJoin = 'round';
   if (box) {
@@ -301,6 +329,13 @@ const SKY = {
 const AWNING = { default: ['#ff8a3d', '#fff5e6'], 'awning-blue': ['#4d96ff', '#f2f7ff'], 'awning-green': ['#3ecf8e', '#effff7'], 'awning-pink': ['#ff7eb6', '#fff0f6'] };
 
 export function drawSky(ctx, x, y, w, h, key = 'morning', t = 0) {
+  const img = ART.bg[key];
+  if (img) {
+    // 꽉 채우기, 아래쪽(길바닥) 기준으로 맞춤
+    const k = Math.max(w / img.naturalWidth, h / img.naturalHeight), dw = img.naturalWidth * k, dh = img.naturalHeight * k;
+    ctx.drawImage(img, x + (w - dw) / 2, y + h - dh, dw, dh);
+    return;
+  }
   const [a, b] = SKY[key] || SKY.morning;
   const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, a); g.addColorStop(1, b);
   ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
@@ -356,7 +391,10 @@ export function drawSign(ctx, cx, y, w, h, decor = {}, text = '맛있는 붕어�
 // 장식들 (가게 꾸미기)
 export function drawDecor(ctx, x, y, w, h, decor = {}, t = 0) {
   const u = Math.min(w, h);
-  if (decor.lantern) {
+  const lanternArt = decorFrame('lantern');
+  if (decor.lantern && lanternArt) {
+    for (const lx of [x + w * 0.04, x + w * 0.96]) drawFrame(ctx, lanternArt, lx, y + u * 0.12 + Math.sin(t * 1.5 + lx) * 2, u * 0.14, u * 0.24, { anchor: 'center' });
+  } else if (decor.lantern) {
     for (const lx of [x + w * 0.04, x + w * 0.96]) {
       const ly = y + h * 0.05 + Math.sin(t * 1.5 + lx) * 2;
       ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, y); ctx.lineTo(lx, ly); ctx.stroke();
@@ -364,13 +402,13 @@ export function drawDecor(ctx, x, y, w, h, decor = {}, t = 0) {
       ctx.fillStyle = 'rgba(255,220,120,0.5)'; ctx.beginPath(); ctx.ellipse(lx, ly + u * 0.07, u * 0.025, u * 0.05, 0, 0, TAU); ctx.fill();
     }
   }
-  if (decor.plant) {
+  if (decor.plant && drawFrame(ctx, decorFrame('plant'), x + w * 0.06, y + h, u * 0.16, u * 0.22, { anchor: 'bottom' })) { /* 그림 */ } else if (decor.plant) {
     const px = x + w * 0.06, py = y + h;
     ctx.fillStyle = '#c96f3b'; rr(ctx, px - u * 0.05, py - u * 0.09, u * 0.1, u * 0.09, 4); ctx.fill();
     ctx.fillStyle = '#3ecf8e';
     for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(px + i * u * 0.02, py - u * 0.14, u * 0.025, u * 0.06, i * 0.4, 0, TAU); ctx.fill(); }
   }
-  if (decor.snowman) {
+  if (decor.snowman && drawFrame(ctx, decorFrame('snowman'), x + w * 0.93, y + h, u * 0.14, u * 0.22, { anchor: 'bottom' })) { /* 그림 */ } else if (decor.snowman) {
     const sx = x + w * 0.93, sy = y + h;
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2b2140'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(sx, sy - u * 0.06, u * 0.06, 0, TAU); ctx.fill(); ctx.stroke();
@@ -378,7 +416,7 @@ export function drawDecor(ctx, x, y, w, h, decor = {}, t = 0) {
     ctx.fillStyle = '#2b2140'; ctx.fillRect(sx - u * 0.015, sy - u * 0.16, 3, 3); ctx.fillRect(sx + u * 0.01, sy - u * 0.16, 3, 3);
     ctx.fillStyle = '#ff8a3d'; ctx.beginPath(); ctx.moveTo(sx, sy - u * 0.145); ctx.lineTo(sx + u * 0.03, sy - u * 0.14); ctx.lineTo(sx, sy - u * 0.135); ctx.fill();
   }
-  if (decor.catdoll) {
+  if (decor.catdoll && drawFrame(ctx, decorFrame('catdoll'), x + w * (decor.snowman ? 0.84 : 0.93), y + h, u * 0.12, u * 0.15, { anchor: 'bottom' })) { /* 그림 */ } else if (decor.catdoll) {
     const cx = x + w * (decor.snowman ? 0.84 : 0.93), cy = y + h - u * 0.07;
     drawCustomer(ctx, { key: 'doll', ear: 'point', face: '#fff', inner: '#ffb3c1', cloth: '#ffd23f', mark: 'whisker' }, cx, cy, u * 0.045, Math.sin(t) > 0.7 ? 'happy' : 'wait', t);
   }

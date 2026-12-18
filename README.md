@@ -59,4 +59,4 @@
 
 - 빌드 없는 정적 사이트(ES 모듈). 그림은 모두 코드로 그려요(`js/art.js`), 실제 캐릭터·상표 없음.
 - 보안: CSP `script-src 'self'`, 사용자 입력은 textContent로만. 센서 값은 기기 안에서만 쓰고 보내지 않아요.
-- 아이콘: `tools/icon.html`로 그린 임시 아이콘 → 나중에 Codex 그림으로 바꿔요.
+- 그림: 지금은 코드 그림. Codex(GPT)가 `docs/CODEX.md`·`docs/PROMPTS.md` 대로 `assets/` 에 그림을 넣으면 게임이 알아서 바꿔 써요(`js/sprites.js`). 아이콘도 그때 바꿔요.

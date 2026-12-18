@@ -1,0 +1,16 @@
+{
+  "name": "맛있는 붕어빵",
+  "short_name": "붕어빵",
+  "description": "폰을 접었다 펴고 휙 뒤집어 붕어빵을 구워요. 손님이 말한 개수만큼 담아 포장해 건네는 가게 놀이",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#ff8a3d",
+  "theme_color": "#ff8a3d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

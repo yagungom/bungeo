@@ -1,0 +1,2936 @@
+{
+ "repo": "bungeo",
+ "title": "맛있는 붕어빵",
+ "count": 366,
+ "chars": 6442,
+ "lines": [
+  {
+   "id": "ko-7ff1ab5b",
+   "file": "assets/voice/woman/ko-7ff1ab5b.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-83184cfb",
+   "file": "assets/voice/woman/ko-83184cfb.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-538370a7",
+   "file": "assets/voice/woman/ko-538370a7.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7860464e",
+   "file": "assets/voice/woman/ko-7860464e.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-091cc3a7",
+   "file": "assets/voice/woman/ko-091cc3a7.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-77880797",
+   "file": "assets/voice/woman/ko-77880797.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0d9d6883",
+   "file": "assets/voice/woman/ko-0d9d6883.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7097488a",
+   "file": "assets/voice/woman/ko-7097488a.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-577c040f",
+   "file": "assets/voice/woman/ko-577c040f.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3dc6587f",
+   "file": "assets/voice/woman/ko-3dc6587f.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-63ae94cb",
+   "file": "assets/voice/woman/ko-63ae94cb.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-dfbadfa2",
+   "file": "assets/voice/woman/ko-dfbadfa2.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-31993283",
+   "file": "assets/voice/woman/ko-31993283.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bcc836c3",
+   "file": "assets/voice/woman/ko-bcc836c3.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7237178f",
+   "file": "assets/voice/woman/ko-7237178f.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5d39fa06",
+   "file": "assets/voice/woman/ko-5d39fa06.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b3236a74",
+   "file": "assets/voice/woman/ko-b3236a74.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c4a23ca4",
+   "file": "assets/voice/woman/ko-c4a23ca4.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fa91985c",
+   "file": "assets/voice/woman/ko-fa91985c.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-de5b16e5",
+   "file": "assets/voice/woman/ko-de5b16e5.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e5e1b27c",
+   "file": "assets/voice/woman/ko-e5e1b27c.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-daa8b7cc",
+   "file": "assets/voice/woman/ko-daa8b7cc.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c035b344",
+   "file": "assets/voice/woman/ko-c035b344.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4092837d",
+   "file": "assets/voice/woman/ko-4092837d.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b6c2fe6e",
+   "file": "assets/voice/woman/ko-b6c2fe6e.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-af1f9f5e",
+   "file": "assets/voice/woman/ko-af1f9f5e.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-250eb172",
+   "file": "assets/voice/woman/ko-250eb172.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ee2821d3",
+   "file": "assets/voice/woman/ko-ee2821d3.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9519a40c",
+   "file": "assets/voice/woman/ko-9519a40c.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bd5f599c",
+   "file": "assets/voice/woman/ko-bd5f599c.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-433b6d34",
+   "file": "assets/voice/woman/ko-433b6d34.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f22e0f8d",
+   "file": "assets/voice/woman/ko-f22e0f8d.mp3",
+   "lang": "ko",
+   "text": "팥 붕어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-09a1bada",
+   "file": "assets/voice/woman/ko-09a1bada.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7a189b5a",
+   "file": "assets/voice/woman/ko-7a189b5a.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1122513e",
+   "file": "assets/voice/woman/ko-1122513e.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-19f1202f",
+   "file": "assets/voice/woman/ko-19f1202f.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8f043f5e",
+   "file": "assets/voice/woman/ko-8f043f5e.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fe11c20e",
+   "file": "assets/voice/woman/ko-fe11c20e.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c7861882",
+   "file": "assets/voice/woman/ko-c7861882.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a1b59383",
+   "file": "assets/voice/woman/ko-a1b59383.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d26b1466",
+   "file": "assets/voice/woman/ko-d26b1466.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-cf5c2236",
+   "file": "assets/voice/woman/ko-cf5c2236.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9106ecca",
+   "file": "assets/voice/woman/ko-9106ecca.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3302ff1b",
+   "file": "assets/voice/woman/ko-3302ff1b.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b3a774e2",
+   "file": "assets/voice/woman/ko-b3a774e2.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d0ebcc62",
+   "file": "assets/voice/woman/ko-d0ebcc62.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a731ab86",
+   "file": "assets/voice/woman/ko-a731ab86.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8ddb47e7",
+   "file": "assets/voice/woman/ko-8ddb47e7.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ce45656b",
+   "file": "assets/voice/woman/ko-ce45656b.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4bed950b",
+   "file": "assets/voice/woman/ko-4bed950b.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e1220b57",
+   "file": "assets/voice/woman/ko-e1220b57.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0810855e",
+   "file": "assets/voice/woman/ko-0810855e.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3be4ce93",
+   "file": "assets/voice/woman/ko-3be4ce93.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ee0a8093",
+   "file": "assets/voice/woman/ko-ee0a8093.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0c89e9ff",
+   "file": "assets/voice/woman/ko-0c89e9ff.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-17e5a096",
+   "file": "assets/voice/woman/ko-17e5a096.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-819381f1",
+   "file": "assets/voice/woman/ko-819381f1.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-777b6201",
+   "file": "assets/voice/woman/ko-777b6201.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b084f169",
+   "file": "assets/voice/woman/ko-b084f169.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-114b0760",
+   "file": "assets/voice/woman/ko-114b0760.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bf715fc3",
+   "file": "assets/voice/woman/ko-bf715fc3.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f9dba683",
+   "file": "assets/voice/woman/ko-f9dba683.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0c57ddcf",
+   "file": "assets/voice/woman/ko-0c57ddcf.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-75d69c46",
+   "file": "assets/voice/woman/ko-75d69c46.mp3",
+   "lang": "ko",
+   "text": "슈크림 붕어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-2cfe6b6e",
+   "file": "assets/voice/woman/ko-2cfe6b6e.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-676f985e",
+   "file": "assets/voice/woman/ko-676f985e.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-32de5672",
+   "file": "assets/voice/woman/ko-32de5672.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5f45c8d3",
+   "file": "assets/voice/woman/ko-5f45c8d3.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7bb4ddea",
+   "file": "assets/voice/woman/ko-7bb4ddea.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ac09e26a",
+   "file": "assets/voice/woman/ko-ac09e26a.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-612b94ee",
+   "file": "assets/voice/woman/ko-612b94ee.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6070c33f",
+   "file": "assets/voice/woman/ko-6070c33f.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d66f3762",
+   "file": "assets/voice/woman/ko-d66f3762.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-678cd9e2",
+   "file": "assets/voice/woman/ko-678cd9e2.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-35f05006",
+   "file": "assets/voice/woman/ko-35f05006.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-37e18a67",
+   "file": "assets/voice/woman/ko-37e18a67.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-baa112e6",
+   "file": "assets/voice/woman/ko-baa112e6.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-40af0fb6",
+   "file": "assets/voice/woman/ko-40af0fb6.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d410834a",
+   "file": "assets/voice/woman/ko-d410834a.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5a0e7f9b",
+   "file": "assets/voice/woman/ko-5a0e7f9b.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ff5ec7bf",
+   "file": "assets/voice/woman/ko-ff5ec7bf.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5410ae6f",
+   "file": "assets/voice/woman/ko-5410ae6f.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-99dbe75b",
+   "file": "assets/voice/woman/ko-99dbe75b.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c5e6add2",
+   "file": "assets/voice/woman/ko-c5e6add2.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f16f1e97",
+   "file": "assets/voice/woman/ko-f16f1e97.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1bd64fc7",
+   "file": "assets/voice/woman/ko-1bd64fc7.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d6dd2153",
+   "file": "assets/voice/woman/ko-d6dd2153.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-790c2c3a",
+   "file": "assets/voice/woman/ko-790c2c3a.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1b8d6a7d",
+   "file": "assets/voice/woman/ko-1b8d6a7d.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f01831cd",
+   "file": "assets/voice/woman/ko-f01831cd.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f5851385",
+   "file": "assets/voice/woman/ko-f5851385.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6472918c",
+   "file": "assets/voice/woman/ko-6472918c.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-70eb6aa7",
+   "file": "assets/voice/woman/ko-70eb6aa7.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3a68c297",
+   "file": "assets/voice/woman/ko-3a68c297.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a033d383",
+   "file": "assets/voice/woman/ko-a033d383.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-79b5218a",
+   "file": "assets/voice/woman/ko-79b5218a.mp3",
+   "lang": "ko",
+   "text": "고구마 붕어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-554486d0",
+   "file": "assets/voice/woman/ko-554486d0.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5d081750",
+   "file": "assets/voice/woman/ko-5d081750.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c00e1e08",
+   "file": "assets/voice/woman/ko-c00e1e08.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-37dba6e1",
+   "file": "assets/voice/woman/ko-37dba6e1.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d1d094cc",
+   "file": "assets/voice/woman/ko-d1d094cc.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a83c1ddc",
+   "file": "assets/voice/woman/ko-a83c1ddc.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f810a5f4",
+   "file": "assets/voice/woman/ko-f810a5f4.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-2f182b4d",
+   "file": "assets/voice/woman/ko-2f182b4d.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f9270104",
+   "file": "assets/voice/woman/ko-f9270104.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8ffeedb4",
+   "file": "assets/voice/woman/ko-8ffeedb4.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0fad04cc",
+   "file": "assets/voice/woman/ko-0fad04cc.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d3ec9335",
+   "file": "assets/voice/woman/ko-d3ec9335.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-de84f168",
+   "file": "assets/voice/woman/ko-de84f168.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-054448e8",
+   "file": "assets/voice/woman/ko-054448e8.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ccf250a0",
+   "file": "assets/voice/woman/ko-ccf250a0.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fe37b789",
+   "file": "assets/voice/woman/ko-fe37b789.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-27ff3e19",
+   "file": "assets/voice/woman/ko-27ff3e19.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d8658fc9",
+   "file": "assets/voice/woman/ko-d8658fc9.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7780a951",
+   "file": "assets/voice/woman/ko-7780a951.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4b0e70d8",
+   "file": "assets/voice/woman/ko-4b0e70d8.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e99ac5b1",
+   "file": "assets/voice/woman/ko-e99ac5b1.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ce479f41",
+   "file": "assets/voice/woman/ko-ce479f41.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-96013629",
+   "file": "assets/voice/woman/ko-96013629.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a8313c20",
+   "file": "assets/voice/woman/ko-a8313c20.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0fdcd4d3",
+   "file": "assets/voice/woman/ko-0fdcd4d3.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-42cff753",
+   "file": "assets/voice/woman/ko-42cff753.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f2b1893f",
+   "file": "assets/voice/woman/ko-f2b1893f.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-177f59d6",
+   "file": "assets/voice/woman/ko-177f59d6.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-eace31e1",
+   "file": "assets/voice/woman/ko-eace31e1.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f478c431",
+   "file": "assets/voice/woman/ko-f478c431.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e4352739",
+   "file": "assets/voice/woman/ko-e4352739.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7aa43e90",
+   "file": "assets/voice/woman/ko-7aa43e90.mp3",
+   "lang": "ko",
+   "text": "초코 붕어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5a995e67",
+   "file": "assets/voice/woman/ko-5a995e67.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-de8f86d7",
+   "file": "assets/voice/woman/ko-de8f86d7.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-408a6643",
+   "file": "assets/voice/woman/ko-408a6643.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ff43254a",
+   "file": "assets/voice/woman/ko-ff43254a.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ed3e081b",
+   "file": "assets/voice/woman/ko-ed3e081b.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1381723b",
+   "file": "assets/voice/woman/ko-1381723b.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-12c2ad67",
+   "file": "assets/voice/woman/ko-12c2ad67.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-31d1e00e",
+   "file": "assets/voice/woman/ko-31d1e00e.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-98025d73",
+   "file": "assets/voice/woman/ko-98025d73.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-69f1b273",
+   "file": "assets/voice/woman/ko-69f1b273.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c7bb3e5f",
+   "file": "assets/voice/woman/ko-c7bb3e5f.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9e540536",
+   "file": "assets/voice/woman/ko-9e540536.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-25a2201f",
+   "file": "assets/voice/woman/ko-25a2201f.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a91edacf",
+   "file": "assets/voice/woman/ko-a91edacf.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d82aabbb",
+   "file": "assets/voice/woman/ko-d82aabbb.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-81f3b2f2",
+   "file": "assets/voice/woman/ko-81f3b2f2.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4dc5ab80",
+   "file": "assets/voice/woman/ko-4dc5ab80.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-62c52800",
+   "file": "assets/voice/woman/ko-62c52800.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8f60d5d8",
+   "file": "assets/voice/woman/ko-8f60d5d8.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6fabf951",
+   "file": "assets/voice/woman/ko-6fabf951.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9df2a178",
+   "file": "assets/voice/woman/ko-9df2a178.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bd9a9ef8",
+   "file": "assets/voice/woman/ko-bd9a9ef8.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5d2b2090",
+   "file": "assets/voice/woman/ko-5d2b2090.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f5423199",
+   "file": "assets/voice/woman/ko-f5423199.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-12282532",
+   "file": "assets/voice/woman/ko-12282532.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7cc3ae32",
+   "file": "assets/voice/woman/ko-7cc3ae32.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3ff79836",
+   "file": "assets/voice/woman/ko-3ff79836.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-89c81737",
+   "file": "assets/voice/woman/ko-89c81737.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ce323da8",
+   "file": "assets/voice/woman/ko-ce323da8.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-185534a8",
+   "file": "assets/voice/woman/ko-185534a8.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-680a51e0",
+   "file": "assets/voice/woman/ko-680a51e0.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e9e89ac9",
+   "file": "assets/voice/woman/ko-e9e89ac9.mp3",
+   "lang": "ko",
+   "text": "팥 잉어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c66b5a1e",
+   "file": "assets/voice/woman/ko-c66b5a1e.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8b7d554e",
+   "file": "assets/voice/woman/ko-8b7d554e.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-57386542",
+   "file": "assets/voice/woman/ko-57386542.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6ab12a43",
+   "file": "assets/voice/woman/ko-6ab12a43.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0c13e09a",
+   "file": "assets/voice/woman/ko-0c13e09a.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ca34e89a",
+   "file": "assets/voice/woman/ko-ca34e89a.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-006601fe",
+   "file": "assets/voice/woman/ko-006601fe.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-aa4f84ef",
+   "file": "assets/voice/woman/ko-aa4f84ef.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f8fc8852",
+   "file": "assets/voice/woman/ko-f8fc8852.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-2a41bed2",
+   "file": "assets/voice/woman/ko-2a41bed2.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d40d6856",
+   "file": "assets/voice/woman/ko-d40d6856.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-77e24d17",
+   "file": "assets/voice/woman/ko-77e24d17.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f3233db6",
+   "file": "assets/voice/woman/ko-f3233db6.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-be4bb486",
+   "file": "assets/voice/woman/ko-be4bb486.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4cef8d3a",
+   "file": "assets/voice/woman/ko-4cef8d3a.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1de5056b",
+   "file": "assets/voice/woman/ko-1de5056b.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-60d13aef",
+   "file": "assets/voice/woman/ko-60d13aef.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5022fedf",
+   "file": "assets/voice/woman/ko-5022fedf.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-06d029ab",
+   "file": "assets/voice/woman/ko-06d029ab.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-18626dc2",
+   "file": "assets/voice/woman/ko-18626dc2.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-25c53407",
+   "file": "assets/voice/woman/ko-25c53407.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e4d58ff7",
+   "file": "assets/voice/woman/ko-e4d58ff7.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6f133163",
+   "file": "assets/voice/woman/ko-6f133163.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-63e575aa",
+   "file": "assets/voice/woman/ko-63e575aa.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a1d5f5ed",
+   "file": "assets/voice/woman/ko-a1d5f5ed.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7e98dc3d",
+   "file": "assets/voice/woman/ko-7e98dc3d.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-291f3655",
+   "file": "assets/voice/woman/ko-291f3655.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-dd9fb7fc",
+   "file": "assets/voice/woman/ko-dd9fb7fc.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4c8ce2b7",
+   "file": "assets/voice/woman/ko-4c8ce2b7.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-452ee867",
+   "file": "assets/voice/woman/ko-452ee867.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e6541973",
+   "file": "assets/voice/woman/ko-e6541973.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6635399a",
+   "file": "assets/voice/woman/ko-6635399a.mp3",
+   "lang": "ko",
+   "text": "슈크림 잉어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5de55a8a",
+   "file": "assets/voice/woman/ko-5de55a8a.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e367d10a",
+   "file": "assets/voice/woman/ko-e367d10a.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7d8c2c0e",
+   "file": "assets/voice/woman/ko-7d8c2c0e.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8712439f",
+   "file": "assets/voice/woman/ko-8712439f.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a4399c8e",
+   "file": "assets/voice/woman/ko-a4399c8e.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c6423c7e",
+   "file": "assets/voice/woman/ko-c6423c7e.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7a46af92",
+   "file": "assets/voice/woman/ko-7a46af92.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ab320733",
+   "file": "assets/voice/woman/ko-ab320733.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a3713656",
+   "file": "assets/voice/woman/ko-a3713656.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-aaef62a6",
+   "file": "assets/voice/woman/ko-aaef62a6.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8f1101da",
+   "file": "assets/voice/woman/ko-8f1101da.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9b5d8d4b",
+   "file": "assets/voice/woman/ko-9b5d8d4b.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-aa5113f2",
+   "file": "assets/voice/woman/ko-aa5113f2.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bf170772",
+   "file": "assets/voice/woman/ko-bf170772.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-56fec7f6",
+   "file": "assets/voice/woman/ko-56fec7f6.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9ff91ef7",
+   "file": "assets/voice/woman/ko-9ff91ef7.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d1e3d9db",
+   "file": "assets/voice/woman/ko-d1e3d9db.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4057d47b",
+   "file": "assets/voice/woman/ko-4057d47b.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7fb70327",
+   "file": "assets/voice/woman/ko-7fb70327.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d090f0ce",
+   "file": "assets/voice/woman/ko-d090f0ce.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-73eb4703",
+   "file": "assets/voice/woman/ko-73eb4703.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-08f6b243",
+   "file": "assets/voice/woman/ko-08f6b243.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-50c2760f",
+   "file": "assets/voice/woman/ko-50c2760f.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5bfe9686",
+   "file": "assets/voice/woman/ko-5bfe9686.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-815e1361",
+   "file": "assets/voice/woman/ko-815e1361.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6150d8b1",
+   "file": "assets/voice/woman/ko-6150d8b1.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e863dcb9",
+   "file": "assets/voice/woman/ko-e863dcb9.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0d643610",
+   "file": "assets/voice/woman/ko-0d643610.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-09aea653",
+   "file": "assets/voice/woman/ko-09aea653.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e77f1bd3",
+   "file": "assets/voice/woman/ko-e77f1bd3.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-cd1fe4bf",
+   "file": "assets/voice/woman/ko-cd1fe4bf.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-00cdc956",
+   "file": "assets/voice/woman/ko-00cdc956.mp3",
+   "lang": "ko",
+   "text": "고구마 잉어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-648c998c",
+   "file": "assets/voice/woman/ko-648c998c.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-38278a1c",
+   "file": "assets/voice/woman/ko-38278a1c.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-efde5eb4",
+   "file": "assets/voice/woman/ko-efde5eb4.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-71237d0d",
+   "file": "assets/voice/woman/ko-71237d0d.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b6039090",
+   "file": "assets/voice/woman/ko-b6039090.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-30cb6a90",
+   "file": "assets/voice/woman/ko-30cb6a90.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-69d6acc8",
+   "file": "assets/voice/woman/ko-69d6acc8.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-73d733a1",
+   "file": "assets/voice/woman/ko-73d733a1.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c2734cd8",
+   "file": "assets/voice/woman/ko-c2734cd8.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e18dead8",
+   "file": "assets/voice/woman/ko-e18dead8.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6f6dc8f0",
+   "file": "assets/voice/woman/ko-6f6dc8f0.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-30de31b9",
+   "file": "assets/voice/woman/ko-30de31b9.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a70576d4",
+   "file": "assets/voice/woman/ko-a70576d4.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-caa01504",
+   "file": "assets/voice/woman/ko-caa01504.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5d40633c",
+   "file": "assets/voice/woman/ko-5d40633c.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fa9b7285",
+   "file": "assets/voice/woman/ko-fa9b7285.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-614eda45",
+   "file": "assets/voice/woman/ko-614eda45.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-21258ff5",
+   "file": "assets/voice/woman/ko-21258ff5.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-eef8596d",
+   "file": "assets/voice/woman/ko-eef8596d.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-2a565a24",
+   "file": "assets/voice/woman/ko-2a565a24.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fcbeac6d",
+   "file": "assets/voice/woman/ko-fcbeac6d.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-61ef09bd",
+   "file": "assets/voice/woman/ko-61ef09bd.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c26724d5",
+   "file": "assets/voice/woman/ko-c26724d5.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3846707c",
+   "file": "assets/voice/woman/ko-3846707c.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8e69d787",
+   "file": "assets/voice/woman/ko-8e69d787.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6c2b8077",
+   "file": "assets/voice/woman/ko-6c2b8077.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9e27aae3",
+   "file": "assets/voice/woman/ko-9e27aae3.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9641f72a",
+   "file": "assets/voice/woman/ko-9641f72a.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a614af1d",
+   "file": "assets/voice/woman/ko-a614af1d.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7a19e0ed",
+   "file": "assets/voice/woman/ko-7a19e0ed.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e617d625",
+   "file": "assets/voice/woman/ko-e617d625.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e824886c",
+   "file": "assets/voice/woman/ko-e824886c.mp3",
+   "lang": "ko",
+   "text": "초코 잉어빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1d2e11d2",
+   "file": "assets/voice/woman/ko-1d2e11d2.mp3",
+   "lang": "ko",
+   "text": "국화빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ad0b2152",
+   "file": "assets/voice/woman/ko-ad0b2152.mp3",
+   "lang": "ko",
+   "text": "국화빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-0ddd8bd6",
+   "file": "assets/voice/woman/ko-0ddd8bd6.mp3",
+   "lang": "ko",
+   "text": "국화빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f66faa97",
+   "file": "assets/voice/woman/ko-f66faa97.mp3",
+   "lang": "ko",
+   "text": "국화빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a9ebc026",
+   "file": "assets/voice/woman/ko-a9ebc026.mp3",
+   "lang": "ko",
+   "text": "국화빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d6c05d76",
+   "file": "assets/voice/woman/ko-d6c05d76.mp3",
+   "lang": "ko",
+   "text": "국화빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b0267d8a",
+   "file": "assets/voice/woman/ko-b0267d8a.mp3",
+   "lang": "ko",
+   "text": "국화빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3bee33db",
+   "file": "assets/voice/woman/ko-3bee33db.mp3",
+   "lang": "ko",
+   "text": "국화빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6682139e",
+   "file": "assets/voice/woman/ko-6682139e.mp3",
+   "lang": "ko",
+   "text": "국화빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-be7547ce",
+   "file": "assets/voice/woman/ko-be7547ce.mp3",
+   "lang": "ko",
+   "text": "국화빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-eddd20c2",
+   "file": "assets/voice/woman/ko-eddd20c2.mp3",
+   "lang": "ko",
+   "text": "국화빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a44dfbc3",
+   "file": "assets/voice/woman/ko-a44dfbc3.mp3",
+   "lang": "ko",
+   "text": "국화빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f00e16aa",
+   "file": "assets/voice/woman/ko-f00e16aa.mp3",
+   "lang": "ko",
+   "text": "국화빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a5897faa",
+   "file": "assets/voice/woman/ko-a5897faa.mp3",
+   "lang": "ko",
+   "text": "국화빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-555b72ae",
+   "file": "assets/voice/woman/ko-555b72ae.mp3",
+   "lang": "ko",
+   "text": "국화빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a3dd73ff",
+   "file": "assets/voice/woman/ko-a3dd73ff.mp3",
+   "lang": "ko",
+   "text": "국화빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1b3ecc73",
+   "file": "assets/voice/woman/ko-1b3ecc73.mp3",
+   "lang": "ko",
+   "text": "국화빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-27dafd73",
+   "file": "assets/voice/woman/ko-27dafd73.mp3",
+   "lang": "ko",
+   "text": "국화빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8713115f",
+   "file": "assets/voice/woman/ko-8713115f.mp3",
+   "lang": "ko",
+   "text": "국화빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f88b8236",
+   "file": "assets/voice/woman/ko-f88b8236.mp3",
+   "lang": "ko",
+   "text": "국화빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ca4ce8cb",
+   "file": "assets/voice/woman/ko-ca4ce8cb.mp3",
+   "lang": "ko",
+   "text": "국화빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-194f5feb",
+   "file": "assets/voice/woman/ko-194f5feb.mp3",
+   "lang": "ko",
+   "text": "국화빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3e78d937",
+   "file": "assets/voice/woman/ko-3e78d937.mp3",
+   "lang": "ko",
+   "text": "국화빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f1116d7e",
+   "file": "assets/voice/woman/ko-f1116d7e.mp3",
+   "lang": "ko",
+   "text": "국화빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-48535a79",
+   "file": "assets/voice/woman/ko-48535a79.mp3",
+   "lang": "ko",
+   "text": "국화빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c3a96da9",
+   "file": "assets/voice/woman/ko-c3a96da9.mp3",
+   "lang": "ko",
+   "text": "국화빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-60a95bb1",
+   "file": "assets/voice/woman/ko-60a95bb1.mp3",
+   "lang": "ko",
+   "text": "국화빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b19237f8",
+   "file": "assets/voice/woman/ko-b19237f8.mp3",
+   "lang": "ko",
+   "text": "국화빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-17f0b59b",
+   "file": "assets/voice/woman/ko-17f0b59b.mp3",
+   "lang": "ko",
+   "text": "국화빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-80a15ebb",
+   "file": "assets/voice/woman/ko-80a15ebb.mp3",
+   "lang": "ko",
+   "text": "국화빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fc3932e7",
+   "file": "assets/voice/woman/ko-fc3932e7.mp3",
+   "lang": "ko",
+   "text": "국화빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b1db258e",
+   "file": "assets/voice/woman/ko-b1db258e.mp3",
+   "lang": "ko",
+   "text": "국화빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b7388e53",
+   "file": "assets/voice/woman/ko-b7388e53.mp3",
+   "lang": "ko",
+   "text": "계란빵 한 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9b58f3d3",
+   "file": "assets/voice/woman/ko-9b58f3d3.mp3",
+   "lang": "ko",
+   "text": "계란빵 한 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-20744cbf",
+   "file": "assets/voice/woman/ko-20744cbf.mp3",
+   "lang": "ko",
+   "text": "계란빵 한 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ee479156",
+   "file": "assets/voice/woman/ko-ee479156.mp3",
+   "lang": "ko",
+   "text": "계란빵 한 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-937b08af",
+   "file": "assets/voice/woman/ko-937b08af.mp3",
+   "lang": "ko",
+   "text": "계란빵 두 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6b7c471f",
+   "file": "assets/voice/woman/ko-6b7c471f.mp3",
+   "lang": "ko",
+   "text": "계란빵 두 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5b1f5b6b",
+   "file": "assets/voice/woman/ko-5b1f5b6b.mp3",
+   "lang": "ko",
+   "text": "계란빵 두 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-f4c35582",
+   "file": "assets/voice/woman/ko-f4c35582.mp3",
+   "lang": "ko",
+   "text": "계란빵 두 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9da2d307",
+   "file": "assets/voice/woman/ko-9da2d307.mp3",
+   "lang": "ko",
+   "text": "계란빵 세 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-62c622f7",
+   "file": "assets/voice/woman/ko-62c622f7.mp3",
+   "lang": "ko",
+   "text": "계란빵 세 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7538f463",
+   "file": "assets/voice/woman/ko-7538f463.mp3",
+   "lang": "ko",
+   "text": "계란빵 세 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6cb6eaaa",
+   "file": "assets/voice/woman/ko-6cb6eaaa.mp3",
+   "lang": "ko",
+   "text": "계란빵 세 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-45ae198b",
+   "file": "assets/voice/woman/ko-45ae198b.mp3",
+   "lang": "ko",
+   "text": "계란빵 네 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b6ac8e2b",
+   "file": "assets/voice/woman/ko-b6ac8e2b.mp3",
+   "lang": "ko",
+   "text": "계란빵 네 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3303fbf7",
+   "file": "assets/voice/woman/ko-3303fbf7.mp3",
+   "lang": "ko",
+   "text": "계란빵 네 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-988e363e",
+   "file": "assets/voice/woman/ko-988e363e.mp3",
+   "lang": "ko",
+   "text": "계란빵 네 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7b6463fc",
+   "file": "assets/voice/woman/ko-7b6463fc.mp3",
+   "lang": "ko",
+   "text": "계란빵 다섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7d80084c",
+   "file": "assets/voice/woman/ko-7d80084c.mp3",
+   "lang": "ko",
+   "text": "계란빵 다섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-6e35a8c4",
+   "file": "assets/voice/woman/ko-6e35a8c4.mp3",
+   "lang": "ko",
+   "text": "계란빵 다섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8baae4fd",
+   "file": "assets/voice/woman/ko-8baae4fd.mp3",
+   "lang": "ko",
+   "text": "계란빵 다섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-248e01f4",
+   "file": "assets/voice/woman/ko-248e01f4.mp3",
+   "lang": "ko",
+   "text": "계란빵 여섯 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a5381524",
+   "file": "assets/voice/woman/ko-a5381524.mp3",
+   "lang": "ko",
+   "text": "계란빵 여섯 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-27ce91dc",
+   "file": "assets/voice/woman/ko-27ce91dc.mp3",
+   "lang": "ko",
+   "text": "계란빵 여섯 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-12d29865",
+   "file": "assets/voice/woman/ko-12d29865.mp3",
+   "lang": "ko",
+   "text": "계란빵 여섯 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-94eff136",
+   "file": "assets/voice/woman/ko-94eff136.mp3",
+   "lang": "ko",
+   "text": "계란빵 일곱 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-1a15ef06",
+   "file": "assets/voice/woman/ko-1a15ef06.mp3",
+   "lang": "ko",
+   "text": "계란빵 일곱 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4e57c2ba",
+   "file": "assets/voice/woman/ko-4e57c2ba.mp3",
+   "lang": "ko",
+   "text": "계란빵 일곱 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b91c6eeb",
+   "file": "assets/voice/woman/ko-b91c6eeb.mp3",
+   "lang": "ko",
+   "text": "계란빵 일곱 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4f1a1244",
+   "file": "assets/voice/woman/ko-4f1a1244.mp3",
+   "lang": "ko",
+   "text": "계란빵 여덟 개 주세요!",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ed0a2574",
+   "file": "assets/voice/woman/ko-ed0a2574.mp3",
+   "lang": "ko",
+   "text": "계란빵 여덟 개랑",
+   "group": "주문",
+   "style": "customer"
+  },
+  {
+   "id": "ko-d4345b0c",
+   "file": "assets/voice/woman/ko-d4345b0c.mp3",
+   "lang": "ko",
+   "text": "계란빵 여덟 개 주세요! 하나 더 얹어 주시면 좋고요",
+   "group": "주문(덤)",
+   "style": "customer"
+  },
+  {
+   "id": "ko-54283b75",
+   "file": "assets/voice/woman/ko-54283b75.mp3",
+   "lang": "ko",
+   "text": "계란빵 여덟 개 더 주세요~",
+   "group": "더 주세요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8387a091",
+   "file": "assets/voice/woman/ko-8387a091.mp3",
+   "lang": "ko",
+   "text": "하나",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-86875853",
+   "file": "assets/voice/woman/ko-86875853.mp3",
+   "lang": "ko",
+   "text": "둘",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-98330a16",
+   "file": "assets/voice/woman/ko-98330a16.mp3",
+   "lang": "ko",
+   "text": "셋",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7382816a",
+   "file": "assets/voice/woman/ko-7382816a.mp3",
+   "lang": "ko",
+   "text": "넷",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-173380b8",
+   "file": "assets/voice/woman/ko-173380b8.mp3",
+   "lang": "ko",
+   "text": "다섯",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bd3c7e80",
+   "file": "assets/voice/woman/ko-bd3c7e80.mp3",
+   "lang": "ko",
+   "text": "여섯",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9564490a",
+   "file": "assets/voice/woman/ko-9564490a.mp3",
+   "lang": "ko",
+   "text": "일곱",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-2db7f8d0",
+   "file": "assets/voice/woman/ko-2db7f8d0.mp3",
+   "lang": "ko",
+   "text": "여덟",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-21d1eb6a",
+   "file": "assets/voice/woman/ko-21d1eb6a.mp3",
+   "lang": "ko",
+   "text": "아홉",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-333a4a17",
+   "file": "assets/voice/woman/ko-333a4a17.mp3",
+   "lang": "ko",
+   "text": "열",
+   "group": "세기",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c3c9ac1c",
+   "file": "assets/voice/woman/ko-c3c9ac1c.mp3",
+   "lang": "ko",
+   "text": "어, 하나 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-3126308a",
+   "file": "assets/voice/woman/ko-3126308a.mp3",
+   "lang": "ko",
+   "text": "어, 두 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-bc033b52",
+   "file": "assets/voice/woman/ko-bc033b52.mp3",
+   "lang": "ko",
+   "text": "어, 세 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a043d746",
+   "file": "assets/voice/woman/ko-a043d746.mp3",
+   "lang": "ko",
+   "text": "어, 네 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8031d4b1",
+   "file": "assets/voice/woman/ko-8031d4b1.mp3",
+   "lang": "ko",
+   "text": "어, 다섯 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-9d8d26f9",
+   "file": "assets/voice/woman/ko-9d8d26f9.mp3",
+   "lang": "ko",
+   "text": "어, 여섯 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-4c38140b",
+   "file": "assets/voice/woman/ko-4c38140b.mp3",
+   "lang": "ko",
+   "text": "어, 일곱 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ec2b7369",
+   "file": "assets/voice/woman/ko-ec2b7369.mp3",
+   "lang": "ko",
+   "text": "어, 여덟 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-25e4e6fb",
+   "file": "assets/voice/woman/ko-25e4e6fb.mp3",
+   "lang": "ko",
+   "text": "어, 아홉 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-094ea3f6",
+   "file": "assets/voice/woman/ko-094ea3f6.mp3",
+   "lang": "ko",
+   "text": "어, 열 개 많아요! 돌려드릴게요",
+   "group": "많아요",
+   "style": "customer"
+  },
+  {
+   "id": "ko-db089cf9",
+   "file": "assets/voice/woman/ko-db089cf9.mp3",
+   "lang": "ko",
+   "text": "안녕하세요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-a078fa4d",
+   "file": "assets/voice/woman/ko-a078fa4d.mp3",
+   "lang": "ko",
+   "text": "여기 붕어빵 맛있다면서요?",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-5da9d973",
+   "file": "assets/voice/woman/ko-5da9d973.mp3",
+   "lang": "ko",
+   "text": "음~ 냄새 좋다!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-e729a56a",
+   "file": "assets/voice/woman/ko-e729a56a.mp3",
+   "lang": "ko",
+   "text": "저 왔어요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-8795b9af",
+   "file": "assets/voice/woman/ko-8795b9af.mp3",
+   "lang": "ko",
+   "text": "빨리 주세요! 바빠요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-28baa10c",
+   "file": "assets/voice/woman/ko-28baa10c.mp3",
+   "lang": "ko",
+   "text": "우리 반 친구들 거예요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-93fe161c",
+   "file": "assets/voice/woman/ko-93fe161c.mp3",
+   "lang": "ko",
+   "text": "고맙습니다!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-25f56de3",
+   "file": "assets/voice/woman/ko-25f56de3.mp3",
+   "lang": "ko",
+   "text": "와, 맛있겠다!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b791ec16",
+   "file": "assets/voice/woman/ko-b791ec16.mp3",
+   "lang": "ko",
+   "text": "딱 맞아요! 고마워요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-fc288a5a",
+   "file": "assets/voice/woman/ko-fc288a5a.mp3",
+   "lang": "ko",
+   "text": "또 올게요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-c694e147",
+   "file": "assets/voice/woman/ko-c694e147.mp3",
+   "lang": "ko",
+   "text": "와, 덤까지! 고마워요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-002da993",
+   "file": "assets/voice/woman/ko-002da993.mp3",
+   "lang": "ko",
+   "text": "너무 오래 걸려요… 다음에 올게요",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-dcb640a7",
+   "file": "assets/voice/woman/ko-dcb640a7.mp3",
+   "lang": "ko",
+   "text": "이건 제가 시킨 게 아니에요",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-b138f133",
+   "file": "assets/voice/woman/ko-b138f133.mp3",
+   "lang": "ko",
+   "text": "봉투가 비었어요!",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-7b42c8f7",
+   "file": "assets/voice/woman/ko-7b42c8f7.mp3",
+   "lang": "ko",
+   "text": "앗, 탔어요! 버릴게요",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-ecee56b6",
+   "file": "assets/voice/woman/ko-ecee56b6.mp3",
+   "lang": "ko",
+   "text": "앗, 덜 익었어요! 버릴게요",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-09669cb4",
+   "file": "assets/voice/woman/ko-09669cb4.mp3",
+   "lang": "ko",
+   "text": "오늘 장사 끝! 수고했어요",
+   "group": "손님·안내",
+   "style": "customer"
+  },
+  {
+   "id": "ko-daf048a8",
+   "file": "assets/voice/woman/ko-daf048a8.mp3",
+   "lang": "ko",
+   "text": "아침 장사 시작!",
+   "group": "단계",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-41ff3327",
+   "file": "assets/voice/woman/ko-41ff3327.mp3",
+   "lang": "ko",
+   "text": "점심 장사! 슈크림이 들어왔어요",
+   "group": "단계",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-b27d178c",
+   "file": "assets/voice/woman/ko-b27d178c.mp3",
+   "lang": "ko",
+   "text": "오후 장사! 잉어빵 틀이 생겼어요",
+   "group": "단계",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-af8ac6ea",
+   "file": "assets/voice/woman/ko-af8ac6ea.mp3",
+   "lang": "ko",
+   "text": "저녁 장사! 국화빵이랑 계란빵도 해요",
+   "group": "단계",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-054d377d",
+   "file": "assets/voice/woman/ko-054d377d.mp3",
+   "lang": "ko",
+   "text": "밤 장사! 손님이 많아요",
+   "group": "단계",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-a88f6e59",
+   "file": "assets/voice/woman/ko-a88f6e59.mp3",
+   "lang": "ko",
+   "text": "뒤집어요!",
+   "group": "굽기",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-fbe14c0e",
+   "file": "assets/voice/woman/ko-fbe14c0e.mp3",
+   "lang": "ko",
+   "text": "지금 펴요!",
+   "group": "굽기",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-45334514",
+   "file": "assets/voice/woman/ko-45334514.mp3",
+   "lang": "ko",
+   "text": "지금 열어요!",
+   "group": "굽기",
+   "style": "teacher"
+  },
+  {
+   "id": "ko-1a015097",
+   "file": "assets/voice/woman/ko-1a015097.mp3",
+   "lang": "ko",
+   "text": "틀을 닫아요!",
+   "group": "굽기",
+   "style": "teacher"
+  }
+ ]
+}

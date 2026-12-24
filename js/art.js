@@ -156,17 +156,6 @@ export function drawSticker(ctx, filling, x, y, r) {
   ctx.restore();
 }
 
-// 틀 칸 (비어 있는 쇠 홈)
-export function drawCavity(ctx, bread, cx, cy, s) {
-  ctx.save();
-  breadPath(ctx, bread, cx, cy, s * 1.06);
-  ctx.fillStyle = '#2a2a33'; ctx.fill();
-  ctx.lineWidth = Math.max(1.5, s * 0.03); ctx.strokeStyle = '#4b4b58'; ctx.stroke();
-  breadPath(ctx, bread, cx, cy - s * 0.02, s * 0.94);
-  ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.stroke();
-  ctx.restore();
-}
-
 // 별·동전
 export function drawStar(ctx, x, y, r, fill = '#ffd23f', stroke = '#2b2140') {
   ctx.save();
@@ -290,19 +279,19 @@ export function drawBag(ctx, x, y, w, h, { box = false, packed = 0, items = [], 
       ctx.fillStyle = '#ff6b6b'; ctx.fillRect(x + w * 0.45, by - bh * 0.06, w * 0.1, bh * 1.06); ctx.strokeRect(x + w * 0.45, by - bh * 0.06, w * 0.1, bh * 1.06);
     }
   } else {
-    const top = y + h * 0.18 + packed * h * 0.22;
-    if (packed < 0.5) drawPeek(ctx, items, x + w * 0.12, y + h * 0.02, w * 0.76, h * 0.3);
-    ctx.beginPath();
-    ctx.moveTo(x + w * 0.06, top); ctx.lineTo(x + w * 0.94, top);
-    ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath();
-    ctx.fillStyle = '#e9cf9e'; ctx.fill(); ctx.stroke();
-    // 접힌 윗부분
-    if (packed > 0) {
-      const fh = h * 0.12 * packed;
-      ctx.beginPath(); ctx.moveTo(x + w * 0.06, top); ctx.lineTo(x + w * 0.94, top); ctx.lineTo(x + w * 0.95, top + fh); ctx.lineTo(x + w * 0.05, top + fh); ctx.closePath();
-      ctx.fillStyle = '#d8b67c'; ctx.fill(); ctx.stroke();
-      if (packed > 0.9) { ctx.beginPath(); ctx.arc(x + w / 2, top + fh, w * 0.06, 0, TAU); ctx.fillStyle = '#ff6b6b'; ctx.fill(); ctx.stroke(); }
+    // 입 벌린 종이봉투: 안쪽(어두운 뒷면) → 빵 → 앞면(톱니 끝) → 옆 접힌 줄
+    const top = y + h * 0.2 + packed * h * 0.22, open = packed < 0.5;
+    const zig = (x0, x1, yy, d) => { const n = 9; for (let i = 0; i <= n; i++) ctx.lineTo(x0 + (x1 - x0) * i / n, yy + (i % 2 ? d : 0)); };
+    if (open) {
+      ctx.beginPath(); ctx.moveTo(x + w * 0.07, top + h * 0.14); zig(x + w * 0.05, x + w * 0.95, top - h * 0.08, -h * 0.035); ctx.lineTo(x + w * 0.93, top + h * 0.14); ctx.closePath();
+      ctx.fillStyle = '#b98d52'; ctx.fill(); ctx.stroke();
+      drawPeek(ctx, items, x + w * 0.12, y + h * 0.04, w * 0.76, h * 0.3);
     }
+    ctx.beginPath(); ctx.moveTo(x + w * 0.04, y + h); zig(x + w * 0.05, x + w * 0.95, top + (open ? h * 0.06 : 0), open ? -h * 0.035 : 0); ctx.lineTo(x + w * 0.96, y + h); ctx.closePath();
+    ctx.fillStyle = '#e6c790'; ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.lineWidth = Math.max(1.5, w * 0.014); ctx.strokeStyle = '#b98d52'; ctx.lineCap = 'round';
+    for (const k of [0.16, 0.84]) { ctx.beginPath(); ctx.moveTo(x + w * k, top + h * 0.13); ctx.lineTo(x + w * k, y + h * 0.95); ctx.stroke(); }
+    ctx.restore();
     // 봉투 무늬: 작은 물고기
     ctx.globalAlpha = 0.35; drawBread(ctx, 'bungeo', x + w / 2, y + h * 0.72, w * 0.34, { cook: 1.3, sticker: false, outline: false }); ctx.globalAlpha = 1;
   }
@@ -438,6 +427,10 @@ export function drawMeter(ctx, x, y, w, h, v, { kid = false, label = '', flash =
   rr(ctx, x, y, w, h, h / 2); ctx.lineWidth = Math.max(2, h * 0.12); ctx.strokeStyle = '#2b2140'; ctx.stroke();
   // 바늘
   const px = clamp(zx(v), x + 2, x + w - 2);
+  // 어두운 바탕에서도 보이게 흰 테두리 먼저
+  ctx.lineCap = 'round'; ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(3, h * 0.22) + Math.max(3, h * 0.2);
+  ctx.beginPath(); ctx.moveTo(px, y - h * 0.35); ctx.lineTo(px, y + h * 1.35); ctx.stroke();
+  ctx.beginPath(); ctx.arc(px, y - h * 0.45, h * 0.28 + Math.max(1.5, h * 0.1), 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
   ctx.beginPath(); ctx.moveTo(px, y - h * 0.35); ctx.lineTo(px, y + h * 1.35);
   ctx.lineWidth = Math.max(3, h * 0.22); ctx.strokeStyle = flash ? '#ff3b3b' : '#2b2140'; ctx.lineCap = 'round'; ctx.stroke();
   ctx.beginPath(); ctx.arc(px, y - h * 0.45, h * 0.28, 0, TAU); ctx.fillStyle = flash ? '#ff3b3b' : '#2b2140'; ctx.fill();

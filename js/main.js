@@ -78,7 +78,8 @@ function renderSetup() {
   $$('#mode-row .seg-btn').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === settings.mode)));
   $('#team').value = settings.team || '';
   $('#wallet').textContent = `🪙 ${formatNum(shop.wallet)}`;
-  $('#fold-note').textContent = foldSeen ? '📱 이 폰은 접어서 틀을 닫을 수 있어요!' : '📱 폴드는 접어서, 다른 폰은 톡톡 눌러서 틀을 닫아요';
+  $('#fold-note').classList.toggle('ok', foldSeen && settings.fold);
+  $('#fold-sub').textContent = foldSeen && settings.fold ? '이 폰은 접기가 잘 돼요. 접으면 틀이 덮여요!' : '폰을 접어야 틀이 덮여요. 안 접히는 폰은 손잡이를 톡톡!';
 }
 $('#team').addEventListener('input', () => { $('#team-err').textContent = ''; });
 $('#team').addEventListener('change', (e) => { settings.team = e.target.value.trim().slice(0, 12); saveSettings(); });

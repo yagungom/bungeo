@@ -55,7 +55,7 @@
 ## 목소리
 
 - 지금은 기기 음성으로 읽어요. 대사표: `docs/VOICE-LINES.md` (문장 366개, `node tools/voice-lines.mjs`).
-- 녹음 목소리(MeloTTS)를 만들면 `assets/voice/woman/`에 넣고 `assets/voice/index.json`을 적어요.
+- 녹음 목소리(타입캐스트 AI 음성)는 `assets/voice/woman/`에 있고, 목록은 `assets/voice/index.json`이에요.
 
 ## 만든 방식
 

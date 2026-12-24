@@ -7,7 +7,7 @@ import {
   drawMeter, drawStar, drawCoin, drawSteam, drawSticker, cookColor,
 } from './art.js';
 import {
-  IRON, STEEL, WOOD, breadBox, drawWell, drawBatter, drawDollop, drawPlate, drawLidBump, drawHinge, drawHandle, drawStove, drawPlanks, drawCoolingRack,
+  IRON, STEEL, WOOD, breadBox, drawWell, drawBatter, drawDollop, drawPlate, drawLidBump, drawHinge, drawHandle, drawStove, drawPlanks, drawCoolingRack, drawTurn,
 } from './iron.js';
 import { drawStall } from './stall.js';
 import * as L from './lines.js';
@@ -455,14 +455,14 @@ export class Game {
 
   frame(now) {
     this.raf = requestAnimationFrame((t) => this.frame(t));
-    const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
+    const dt = Math.max(0, Math.min(0.1, (now - this.last) / 1000)); this.last = now;
     if (!this.paused) this.update(dt);
     this.draw();
   }
 
   update(dt) {
     this.t += dt;
-    this.flipAnim = Math.max(0, this.flipAnim - dt * 3);
+    this.flipAnim = Math.max(0, this.flipAnim - dt * 2);
     this.closeAnim = Math.max(0, this.closeAnim - dt * 4);
     this.openAnim = Math.max(0, this.openAnim - dt * 4);
     for (const f of this.fx) f.t += dt;
@@ -662,7 +662,7 @@ export class Game {
     if (this.folded) { this.flip('swipe'); return; }
     if (this._in(L0.mold, x, y)) {
       const m = this.mold;
-      if (m.closed) { if (horiz && dx < 0) this.openMold('swipe'); else if (!horiz) this.flip('swipe'); }
+      if (m.closed) { if (horiz && dx < 0) this.openMold('swipe'); else this.flip('swipe'); }   // 왼쪽 = 열기, 오른쪽(위아래도 됨) = 뒤집기
       else if (horiz && dx > 0) this.closeMold('swipe');
       return;
     }
@@ -873,17 +873,23 @@ export class Game {
     else this._button('give', { x, y, w, h: btnH }, '손님께 드리기', () => this.give(), { color: '#ea4b2f', edge: '#ad2f1a', ink: '#fff' });
   }
 
+  // 옆으로 도는 각도. 앞 절반은 뒤집기 전 모습이 옆으로 서고, 뒤 절반은 뒤집힌 모습이 마저 누움
+  _turn() {
+    const m = this.mold, k = 1 - this.flipAnim;
+    if (this.flipAnim > 0) { const e = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k); return { th: e < 0.5 ? e * Math.PI : (e - 1) * Math.PI, past: e < 0.5 }; }
+    // 뒤집을 때가 되면 옆으로 들썩들썩
+    const ready = m.closed && !this.closeAnim && BREADS[m.bread].flip && m.flips === 0 && this.cookNow() >= RULES.GOOD_LO;
+    return { th: ready ? Math.sin(this.t * 9) * 0.2 * Math.max(0, Math.sin(this.t * 2.6)) : 0, past: false };
+  }
   _drawMold(r) {
     const ctx = this.ctx, u = this.L.u, m = this.mold, g = this._moldGrid();
     const H = g.hingeX, cy = g.right.y + g.right.h / 2;
     const pitX = m.closed || this.openAnim > 0 ? g.right.x : g.left.x;
     drawStove(ctx, r, { x: g.left.x + u * 2, y: g.right.y + u * 4, w: g.right.x + g.right.w - g.left.x - u * 4, h: g.right.h + r.h * 0.045 - u * 0.5 }, u, this.t, m.closed && pitX === g.right.x);
     // 바닥 틀 (오른쪽)
-    const squash = m.closed ? 1 - Math.sin(this.flipAnim * Math.PI) * 0.85 : 1;
-    ctx.save();
-    ctx.translate(0, cy); ctx.scale(1, squash); ctx.translate(0, -cy);
-    drawPlate(ctx, g.right, u);
-    m.slots.forEach((sl, i) => {
+    const turn = m.closed ? this._turn().th : 0;
+    if (!turn) drawPlate(ctx, g.right, u);
+    if (!turn) m.slots.forEach((sl, i) => {
       const p = this._slotPos(i);
       drawWell(ctx, m.bread, p.x, p.y, p.s);
       if (!m.closed && sl.s === 'batter') {
@@ -894,26 +900,32 @@ export class Game {
       }
       if (!m.closed) this.regions.push({ x: p.x - g.cw / 2, y: p.y - g.ch / 2, w: g.cw, h: g.ch, id: `slot${i}`, fn: () => {} });
     });
-    ctx.restore();
     // 뚜껑 틀 (왼쪽): 열림 = 왼쪽에 거울처럼 / 닫힘 = 오른쪽 위에 덮임 / 사이 = 경첩 따라 돌아감
     const k = m.closed ? 1 - this.closeAnim : this.openAnim; // 0 = 다 열림, 1 = 다 닫힘
     const sx = Math.cos(k * Math.PI); // 1 → -1 (경첩 기준 뒤집힘)
     const lift = Math.sin(k * Math.PI) * u * 5;               // 넘어가는 동안 살짝 들림
-    ctx.save();
-    ctx.translate(H, cy - lift); ctx.scale(sx, m.closed ? squash : 1); ctx.translate(-H, -cy);
-    drawHandle(ctx, g.handle, g.reach + u, 1, u);
-    const lidSide = sx < 0; // 뒤집혀 덮인 쪽 = 뚜껑 바깥면
-    drawPlate(ctx, g.left, u, { back: lidSide });
-    m.slots.forEach((sl, i) => {
-      const p = this._slotPos(i);
-      ctx.save(); ctx.translate(this._mirrorX(p.x), p.y); ctx.scale(-1, 1);
-      if (lidSide) drawLidBump(ctx, m.bread, 0, 0, p.s); else drawWell(ctx, m.bread, 0, 0, p.s);
-      ctx.restore();
-    });
-    ctx.restore();
+    const lid = (c) => {
+      c.save();
+      c.translate(H, cy - lift); c.scale(sx, 1); c.translate(-H, -cy);
+      drawHandle(c, g.handle, g.reach + u, 1, u);
+      const lidSide = sx < 0; // 뒤집혀 덮인 쪽 = 뚜껑 바깥면
+      drawPlate(c, g.left, u, { back: lidSide });
+      m.slots.forEach((sl, i) => {
+        const p = this._slotPos(i);
+        c.save(); c.translate(this._mirrorX(p.x), p.y); c.scale(-1, 1);
+        if (lidSide) drawLidBump(c, m.bread, 0, 0, p.s); else drawWell(c, m.bread, 0, 0, p.s);
+        c.restore();
+      });
+      c.restore();
+    };
+    // 닫힌 틀 뒤집기: 제자리에서 옆으로 한 바퀴 (경첩이 화면 가운데라 다 돌면 원래 자리로)
+    if (turn) {
+      const x1 = this._mirrorX(g.handle.x) + u * 2;
+      drawTurn(ctx, { area: { x: g.right.x - u * 2, y: g.right.y - u * 2, w: x1 - g.right.x + u * 2, h: g.right.h + u * 6 }, plate: g.right, cx: g.right.x + g.right.w / 2 }, turn, false, lid);
+    } else lid(ctx);
     // 경첩 (폰 접는 선)
     drawHinge(ctx, H, g.right.y + g.right.h * 0.12, g.right.h * 0.76, g.gap * 0.9, u);
-    if (m.closed && k >= 1) m.slots.forEach((sl, i) => { const p = this._slotPos(i); if (sl.s === 'batter') drawSteam(ctx, p.x, p.y - p.s * 0.1, p.s * 0.6, this.t + i * 0.3, 0.8); });
+    if (m.closed && k >= 1 && !this.flipAnim) m.slots.forEach((sl, i) => { const p = this._slotPos(i); if (sl.s === 'batter') drawSteam(ctx, p.x, p.y - p.s * 0.1, p.s * 0.6, this.t + i * 0.3, 0.8); });
     // 빈 왼쪽(닫혔을 때): 굽기 막대 / 열렸을 때: 덮는 방향 안내
     if (m.closed) this._closedOverlay({ x: g.left.x + u * 3, y: g.left.y, w: g.left.w - u * 5.5, h: g.left.h });
     else if (m.slots.some((s) => s.s === 'batter') && m.slots.every((s) => s.s !== 'batter' || s.f)) {
@@ -940,7 +952,7 @@ export class Game {
     let tip = '';
     if (v < RULES.GOOD_LO) tip = '지글지글…';
     else if (burning) tip = v > RULES.BURNT ? '앗, 타요!' : '빨리!';
-    else if (b.flip && m.flips === 0) tip = '휙 뒤집어요!';
+    else if (b.flip && m.flips === 0) tip = '옆으로 휙!';
     else tip = this.foldReady ? '펴서 꺼내요!' : '톡톡! 열어요';
     this._text(tip, a.x + a.w / 2, my + mh * 2.2, Math.min(mh * 1.1, u * 5.2), { color: burning ? '#ff7a7a' : v >= RULES.GOOD_LO ? '#ffe066' : '#fff', stroke: INK });
   }
@@ -1030,7 +1042,7 @@ export class Game {
     if (m.closed) {
       const v = this.cookNow(), b = BREADS[m.bread];
       if (v < RULES.GOOD_LO) return '지글지글… 막대가 초록에 올 때까지 기다려요';
-      if (b.flip && m.flips === 0) return '초록이에요! 폰을 휙 뒤집어요 (틀을 위아래로 쓸어도 돼요)';
+      if (b.flip && m.flips === 0) return '초록이에요! 폰을 옆으로 휙 뒤집어요 (틀을 오른쪽으로 쓸어도 돼요)';
       return fold ? '다 익었어요! 폰을 쫙 펴서 꺼내요' : '다 익었어요! 손잡이를 톡톡 (또는 왼쪽으로 쓱) 열어요';
     }
     const batter = m.slots.filter((s) => s.s === 'batter');
@@ -1067,25 +1079,26 @@ export class Game {
     // 덮인 뚜껑을 크게: 왼쪽 경첩, 오른쪽 손잡이
     const wide = W > H * 1.2, top = H * 0.12, ph = H * (wide ? 0.5 : 0.56);
     const hw = Math.min(W * 0.075, u * 8), a = { x: W * 0.09, y: top + u * 2, w: W * 0.82 - hw - u * 2, h: ph - u * 4 };
-    const sh = ph + u * 8, sy = top - u * 3;
-    drawStove(ctx, { x: 0, y: sy, w: W, h: sh }, { x: a.x + u * 3, y: a.y + u * 6, w: a.w - u * 6, h: sy + sh * 0.93 - a.y - u * 6.6 }, u * 1.3, this.t, true);
-    const squash = 1 - Math.sin(this.flipAnim * Math.PI) * 0.85, my = a.y + a.h / 2;
-    ctx.save(); ctx.translate(0, my); ctx.scale(1, squash); ctx.translate(0, -my);
-    drawHandle(ctx, { x: a.x + a.w + u * 3, y: a.y + a.h * 0.25, w: hw, h: a.h * 0.5 }, u * 4, -1, u * 1.2);
-    drawPlate(ctx, a, u * 1.3, { back: true });
-    drawHinge(ctx, a.x - u * 1.5, a.y + a.h * 0.12, a.h * 0.76, u * 5, u * 1.2);
-    const pad = u * 4, f = this._fitSlots(a.w - pad * 2, a.h - pad * 2);
-    m.slots.forEach((sl, i) => {
-      const x = a.x + pad + (i % f.cols + 0.5) * f.cw, y = a.y + pad + (Math.floor(i / f.cols) + 0.5) * f.ch;
-      drawLidBump(ctx, m.bread, x, y, f.s);
-      if (sl.s === 'batter') drawSteam(ctx, x, y - f.s * 0.1, f.s * 0.6, this.t + i * 0.3, 0.8);
+    const sh = ph + u * 8, sy = top - u * 3, side = W - a.x * 2 - a.w;   // 좌우가 바뀌어도 불구멍이 틀 밑에 들어가게
+    drawStove(ctx, { x: 0, y: sy, w: W, h: sh }, { x: a.x + u * 3 + side, y: a.y + u * 6, w: a.w - u * 6 - side, h: sy + sh * 0.93 - a.y - u * 6.6 }, u * 1.3, this.t, true);
+    // 옆으로 뒤집으면 경첩과 손잡이도 좌우가 바뀜 (뒷면을 굽는 동안 그대로)
+    const { th, past } = this._turn(), mirror = (m.down === 'b') !== past;
+    drawTurn(ctx, { area: { x: 0, y: a.y - u * 8, w: W, h: a.h + u * 18 }, plate: a, cx: W / 2 }, th, mirror, (c) => {
+      drawHandle(c, { x: a.x + a.w + u * 3, y: a.y + a.h * 0.25, w: hw, h: a.h * 0.5 }, u * 4, -1, u * 1.2);
+      drawPlate(c, a, u * 1.3, { back: true });
+      drawHinge(c, a.x - u * 1.5, a.y + a.h * 0.12, a.h * 0.76, u * 5, u * 1.2);
+      const pad = u * 4, f = this._fitSlots(a.w - pad * 2, a.h - pad * 2);
+      m.slots.forEach((sl, i) => {
+        const x = a.x + pad + (i % f.cols + 0.5) * f.cw, y = a.y + pad + (Math.floor(i / f.cols) + 0.5) * f.ch;
+        drawLidBump(c, m.bread, x, y, f.s);
+        if (sl.s === 'batter' && !this.flipAnim) drawSteam(c, x, y - f.s * 0.1, f.s * 0.6, this.t + i * 0.3, 0.8);
+      });
     });
-    ctx.restore();
     const v = this.cookNow(), b = BREADS[m.bread];
     const mw = W * 0.84, mh = Math.max(u * 6, H * 0.035);
     const burning = this.mode.burn && v > RULES.GOOD_HI;
     drawMeter(ctx, W * 0.08, H * 0.8, mw, mh, v, { kid: !this.mode.burn, flash: burning && Math.sin(this.t * 14) > 0 });
-    let tip = v < RULES.GOOD_LO ? '지글지글…' : burning ? '앗, 타요!' : (b.flip && m.flips === 0 ? '휙 뒤집어요!' : '펴서 꺼내요!');
+    let tip = v < RULES.GOOD_LO ? '지글지글…' : burning ? '앗, 타요!' : (b.flip && m.flips === 0 ? '옆으로 휙!' : '펴서 꺼내요!');
     this._text(tip, W / 2, H * 0.91, u * 10, { color: burning ? '#ff7a7a' : v >= RULES.GOOD_LO ? '#ffe066' : '#fff', stroke: INK, maxW: W * 0.92 });
     if (b.flip) this._text(m.down === 'a' ? '앞면' : '뒷면', W / 2, H * 0.745, u * 6, { color: '#fff', stroke: INK });
   }

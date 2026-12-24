@@ -316,12 +316,12 @@ $$('[data-fs]').forEach((b) => b.addEventListener('click', async () => {
   if (!ok || !fs.isFullscreen()) { await new Promise((r) => setTimeout(r, 300)); if (!fs.isFullscreen()) openFsGuide(); }
 }));
 fs.onChange(() => { renderFsButtons(); queueLayout(); });
-// PC 확인용 단축키: 스페이스 = 틀 닫기·열기, ↓ = 뒤집기
+// PC 확인용 단축키: 스페이스 = 틀 닫기·열기, → = 뒤집기
 window.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement || e.ctrlKey || e.metaKey || e.altKey) return;
   if (game.state !== 'play') return;
   if (e.key === ' ') { e.preventDefault(); game.toggleMold('key'); }
-  else if (e.key === 'ArrowDown') { e.preventDefault(); game.flip('key'); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); game.flip('key'); }
 });
 async function enterFullscreen() { if (fs.supported() && !fs.isFullscreen()) await fs.enter(); }
 async function requestWake() {

@@ -164,6 +164,39 @@ export function drawHandle(ctx, h, reach, side, u) {
   for (const k of [0.1, 0.9]) { ctx.beginPath(); ctx.moveTo(h.x + lw * 0.4, h.y + h.h * k); ctx.lineTo(h.x + h.w - lw * 0.4, h.y + h.h * k); ctx.stroke(); }
   ctx.restore();
 }
+// 옆으로 뒤집기: 세로 축을 따라 책장처럼 도는 두툼한 틀 (가까운 쪽은 크게, 먼 쪽은 작게)
+//  area: 그림이 다 들어가는 네모, plate: 무쇠 판 네모, cx: 도는 축, th: 각도(-90도~90도), mirror: 좌우가 바뀐 채로
+let turnCv = null;
+export function drawTurn(ctx, { area, plate, cx }, th, mirror, paint) {
+  if (Math.abs(th) < 0.004) {
+    ctx.save(); if (mirror) { ctx.translate(cx * 2, 0); ctx.scale(-1, 1); } paint(ctx); ctx.restore();
+    return;
+  }
+  const k = ctx.getTransform().a || 1, pw = Math.ceil(area.w * k), ph = Math.ceil(area.h * k);
+  turnCv ||= document.createElement('canvas');
+  if (turnCv.width !== pw || turnCv.height !== ph) { turnCv.width = pw; turnCv.height = ph; }
+  const c = turnCv.getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, pw, ph);
+  c.setTransform(k, 0, 0, k, -area.x * k, -area.y * k);
+  if (mirror) { c.translate(cx * 2, 0); c.scale(-1, 1); }
+  paint(c);
+  const cos = Math.cos(th), sin = Math.sin(th), cy = plate.y + plate.h / 2, D = plate.w * 2.2, T = plate.w * 0.09;
+  const at = (x, z, y) => { const f = D / (D + z); return [cx + x * f, cy + (y - cy) * f]; };
+  // 두께: 뒷면과 양옆 (앞면 그림보다 먼저)
+  const px = mirror ? cx * 2 - plate.x - plate.w : plate.x, y0 = plate.y + plate.h * 0.02, y1 = plate.y + plate.h * 0.98;
+  const [l, r] = [px - cx, px + plate.w - cx].map((v) => v * 0.985);
+  const quad = (p) => { ctx.beginPath(); p.forEach(([x, z, y]) => ctx.lineTo(...at(x, z, y))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+  ctx.save(); ctx.fillStyle = IRON.side; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, plate.w * 0.008); ctx.lineJoin = 'round';
+  const F = (v) => [v * cos, v * sin], B = (v) => [v * cos - T * sin, v * sin + T * cos];
+  for (const [p, q] of [[B(l), B(r)], [F(l), B(l)], [F(r), B(r)]]) quad([[...p, y0], [...q, y0], [...q, y1], [...p, y1]]);
+  ctx.restore();
+  // 앞면: 세로로 얇게 잘라 원근대로 붙임
+  const n = Math.min(140, Math.ceil(pw / 4)), sw = area.w / n;
+  for (let i = 0; i < n; i++) {
+    const s0 = area.x - cx + i * sw, a0 = at(...F(s0), area.y), a1 = at(...F(s0 + sw), area.y), b0 = at(...F(s0 + sw / 2), area.y), b1 = at(...F(s0 + sw / 2), area.y + area.h);
+    ctx.drawImage(turnCv, i * pw / n, 0, pw / n, ph, a0[0], b0[1], a1[0] - a0[0] + 0.6, b1[1] - b0[1]);
+  }
+}
 // 화덕: 스테인리스 상판 + 틀 밑 불구멍 + 앞쪽 턱
 export function drawStove(ctx, r, pit, u, t, hot) {
   const lw = Math.max(2, u * 0.5), lip = r.h * 0.07;

@@ -107,6 +107,8 @@ export class FlipWatch {
   constructor() {
     this.acc = 0; this.cool = 0; this.last = 0; this.handlers = {}; this.ok = false; this.peak = 0;
     this.enabled = true;
+    this.net = [0, 0, 0];            // 축마다 한쪽 방향으로 돈 각도
+    this.back = null;                // 방금 뒤집은 방향 (도로 돌리는 동작을 거르려고)
     this._onMotion = (e) => this._motion(e);
   }
   on(name, fn) { (this.handlers[name] ||= []).push(fn); }
@@ -134,12 +136,19 @@ export class FlipWatch {
     if (w > 5) this.ok = true;
     // 짧게 모으기: 0.45초쯤 지나면 잊음
     this.acc = this.acc * Math.exp(-dt / 0.45) + w * dt;
-    this.peak = Math.max(this.peak * 0.98, this.acc);
-    if (now < this.cool) { this.acc = 0; return; }
-    if (this.enabled && this.acc > RULES.FLIP_DEG) {
-      this.acc = 0; this.cool = now + RULES.FLIP_COOLDOWN;
+    const leak = Math.exp(-dt / 1.2);
+    this.net = [r.alpha, r.beta, r.gamma].map((v, i) => this.net[i] * leak + (v || 0) * dt);
+    const axis = this.net.reduce((m, v, i) => (Math.abs(v) > Math.abs(this.net[m]) ? i : m), 0), turned = this.net[axis];
+    this.peak = Math.max(this.peak * 0.98, this.acc, Math.abs(turned));
+    if (now < this.cool) { this._reset(); return; }
+    if (this.enabled && (this.acc > RULES.FLIP_DEG || Math.abs(turned) > RULES.FLIP_NET)) {
+      const b = this.back; this._reset();
+      this.cool = now + RULES.FLIP_COOLDOWN;
+      if (b && now < b.until && b.axis === axis && b.sign !== Math.sign(turned)) { this.back = null; return; }   // 도로 돌린 것
+      this.back = { axis, sign: Math.sign(turned), until: now + RULES.FLIP_BACK_SEC };
       this.emit('flip');
     }
   }
-  pause(sec) { this.cool = Math.max(this.cool, performance.now() / 1000 + sec); this.acc = 0; }
+  _reset() { this.acc = 0; this.net = [0, 0, 0]; }
+  pause(sec) { this.cool = Math.max(this.cool, performance.now() / 1000 + sec); this._reset(); }
 }

@@ -332,6 +332,20 @@ export class Game {
     const f = this.front; if (f) this._autoMold(this._nextNeed(f)?.bread || f.order.items[0].bread);
     return true;
   }
+  // 접는 동안 화면이 꺼져 있었으면 그 시간만큼 앞뒤로 알맞게 구워 줌 (안 보이는 사이에 타지는 않게). 다 익었으면 true
+  bakeAway(sec) {
+    const m = this.mold, b = BREADS[m.bread], add = (sec * b.speed * this.mode.bake) / RULES.SIDE_SEC;
+    m.closedAt -= sec;
+    let ready = true;
+    for (const sl of m.slots) {
+      if (sl.s !== 'batter') continue;
+      for (const side of b.flip ? ['a', 'b'] : ['a']) {
+        sl[side] = Math.max(sl[side], Math.min(1, sl[side] + (b.flip ? add / 2 : add)));
+        if (sl[side] < RULES.GOOD_LO) ready = false;
+      }
+    }
+    return ready;
+  }
   toggleMold(by) { return this.mold.closed ? this.openMold(by) : this.closeMold(by); }
 
   // 쟁반 → 봉투

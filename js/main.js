@@ -60,12 +60,13 @@ fold.on('fold', () => {
   game.folded = true;
   flipper.pause(0.9);              // 접는 동작이 뒤집기로 잡히지 않게
   if (game.state === 'play') game.closeMold('fold');
+  if (document.body.dataset.screen === 'title') renderSetup();
   queueLayout();
 });
-fold.on('unfold', () => {
+fold.on('unfold', (darkSec) => {
   game.folded = false;
   flipper.pause(0.9);
-  if (game.state === 'play' && game.mold.closed) game.openMold('fold');
+  if (game.state === 'play' && game.mold.closed && (!darkSec || game.bakeAway(darkSec))) game.openMold('fold');
   queueLayout();
 });
 fold.on('measure', () => { if (game.debug) game.debugText = `${fold.debugText()} · 회전 ${flipper.peak.toFixed(0)}°${flipper.ok ? '' : ' (센서 없음)'}`; });

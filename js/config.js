@@ -65,8 +65,8 @@ export const RULES = Object.freeze({
 
 // 난이도: 아기 모드는 빵이 타지 않고, 주문은 한 가지·1~3개, 기다림 막대 없음
 export const MODES = Object.freeze({
-  normal: { label: '일반', emoji: '🧑', bake: 1, burn: true, maxCount: 99, mixed: true, patience: true, oneFilling: false },
-  kid: { label: '아기', emoji: '🍼', bake: 0.75, burn: false, maxCount: 3, mixed: false, patience: false, oneFilling: true },
+  normal: { label: '일반', bake: 1, burn: true, maxCount: 99, mixed: true, patience: true, oneFilling: false },
+  kid: { label: '아기', bake: 0.75, burn: false, maxCount: 3, mixed: false, patience: false, oneFilling: true },
 });
 
 // 손님: 직접 만든 동물 친구들 (실제 만화 캐릭터를 닮지 않게)
@@ -86,13 +86,13 @@ export const CUSTOMERS = Object.freeze([
 
 // 가게 꾸미기: 하루 장사로 번 동전을 모아서 사요 (이 기기에 저장)
 export const SHOP_ITEMS = Object.freeze([
-  { key: 'awning-blue', group: 'awning', emoji: '🟦', label: '파란 천막', cost: 25 },
-  { key: 'awning-green', group: 'awning', emoji: '🟩', label: '초록 천막', cost: 25 },
-  { key: 'awning-pink', group: 'awning', emoji: '🩷', label: '분홍 천막', cost: 35 },
-  { key: 'plant', group: 'deco', emoji: '🪴', label: '화분', cost: 20 },
-  { key: 'lantern', group: 'deco', emoji: '🏮', label: '등불', cost: 40 },
-  { key: 'lights', group: 'deco', emoji: '💡', label: '꼬마전구', cost: 50 },
-  { key: 'snowman', group: 'deco', emoji: '⛄', label: '눈사람', cost: 60 },
-  { key: 'catdoll', group: 'deco', emoji: '🐈', label: '고양이 인형', cost: 70 },
-  { key: 'goldsign', group: 'deco', emoji: '✨', label: '금빛 간판', cost: 100 },
+  { key: 'awning-blue', group: 'awning', label: '파란 천막', cost: 25 },
+  { key: 'awning-green', group: 'awning', label: '초록 천막', cost: 25 },
+  { key: 'awning-pink', group: 'awning', label: '분홍 천막', cost: 35 },
+  { key: 'plant', group: 'deco', label: '화분', cost: 20 },
+  { key: 'lantern', group: 'deco', label: '등불', cost: 40 },
+  { key: 'lights', group: 'deco', label: '꼬마전구', cost: 50 },
+  { key: 'snowman', group: 'deco', label: '눈사람', cost: 60 },
+  { key: 'catdoll', group: 'deco', label: '고양이 인형', cost: 70 },
+  { key: 'goldsign', group: 'deco', label: '금빛 간판', cost: 100 },
 ]);

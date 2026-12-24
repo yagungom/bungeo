@@ -4,6 +4,7 @@ import { BREADS, FILLINGS, RULES } from './config.js';
 import { ART, drawFrame, breadFrame, decorFrame } from './sprites.js';
 
 export const TAU = Math.PI * 2;
+export const FONT = 'Pretendard, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -150,7 +151,7 @@ export function drawSticker(ctx, filling, x, y, r) {
   ctx.fillStyle = filling === 'none' ? '#ffffff' : F.color; ctx.fill();
   ctx.lineWidth = Math.max(1.5, r * 0.18); ctx.strokeStyle = '#fff'; ctx.stroke();
   ctx.fillStyle = filling === 'cream' || filling === 'sweet' ? '#5a3a10' : filling === 'none' ? '#999' : '#fff';
-  ctx.font = `900 ${Math.round(r * 1.15)}px system-ui, "Noto Sans KR", sans-serif`;
+  ctx.font = `900 ${Math.round(r * 1.15)}px ${FONT}`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(filling === 'none' ? '?' : F.label[0], x, y + r * 0.06);
   ctx.restore();
@@ -315,6 +316,7 @@ const SKY = {
   morning: ['#bfe6ff', '#fff3d6'], noon: ['#8fd3ff', '#e6f6ff'], afternoon: ['#ffd9a8', '#fff0d9'],
   evening: ['#ff9f7a', '#ffd3a8'], night: ['#26285a', '#49407a'],
 };
+const WOOD_LINE = '#7f4a28';
 const AWNING = { default: ['#ff8a3d', '#fff5e6'], 'awning-blue': ['#4d96ff', '#f2f7ff'], 'awning-green': ['#3ecf8e', '#effff7'], 'awning-pink': ['#ff7eb6', '#fff0f6'] };
 
 export function drawSky(ctx, x, y, w, h, key = 'morning', t = 0) {
@@ -343,17 +345,18 @@ export function drawSky(ctx, x, y, w, h, key = 'morning', t = 0) {
 }
 
 // 천막 (위쪽 줄무늬) — decor 에서 고른 색
-export function drawAwning(ctx, x, y, w, h, decor = {}) {
+export function drawAwning(ctx, x, y, w, h, decor = {}, stripes = 0) {
   const [c1, c2] = AWNING[decor.awning] || AWNING.default;
-  const n = Math.max(6, Math.round(w / 60));
+  const n = stripes || Math.max(7, Math.round(w / 60) | 1);   // 양 끝 색이 같게 홀수 줄
   const sw = w / n;
   for (let i = 0; i < n; i++) {
     ctx.fillStyle = i % 2 ? c2 : c1;
     ctx.beginPath(); ctx.moveTo(x + i * sw, y); ctx.lineTo(x + (i + 1) * sw, y); ctx.lineTo(x + (i + 1) * sw, y + h * 0.75);
     ctx.arc(x + (i + 0.5) * sw, y + h * 0.75, sw / 2, 0, Math.PI); ctx.closePath(); ctx.fill();
   }
-  ctx.strokeStyle = '#2b2140'; ctx.lineWidth = Math.max(2, h * 0.05);
-  ctx.beginPath(); ctx.moveTo(x, y + h * 0.02); ctx.lineTo(x + w, y + h * 0.02); ctx.stroke();
+  // 끝단 그림자 줄 (천이 도톰해 보이게)
+  ctx.strokeStyle = WOOD_LINE; ctx.lineWidth = Math.max(2, h * 0.07);
+  ctx.beginPath(); ctx.moveTo(x, y + ctx.lineWidth / 2); ctx.lineTo(x + w, y + ctx.lineWidth / 2); ctx.stroke();
   if (decor.lights) {
     for (let i = 0; i < n * 2; i++) {
       const lx = x + (i + 0.5) * (w / (n * 2)), ly = y + h * 1.05 + Math.sin(i * 1.3) * h * 0.05;
@@ -370,16 +373,16 @@ export function drawSign(ctx, cx, y, w, h, decor = {}, text = '맛있는 붕어�
   ctx.fillStyle = decor.goldsign ? '#ffcf3a' : '#fffaf2'; ctx.fill();
   ctx.lineWidth = Math.max(2, h * 0.08); ctx.strokeStyle = '#2b2140'; ctx.stroke();
   ctx.fillStyle = '#2b2140';
-  ctx.font = `900 ${Math.round(h * 0.55)}px system-ui, "Noto Sans KR", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, cx + h * 0.35, y + h * 0.54);
+  ctx.font = `900 ${Math.round(h * 0.55)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, cx + h * 0.45, y + h * 0.54, w - h * 1.7);
   drawBread(ctx, 'bungeo', cx - w / 2 + h * 0.75, y + h / 2, h * 0.9, { cook: 1, sticker: false });
   if (decor.goldsign) { drawStar(ctx, cx + w / 2 - h * 0.1, y + h * 0.1, h * 0.22, '#fff'); }
   ctx.restore();
 }
 
 // 장식들 (가게 꾸미기)
-export function drawDecor(ctx, x, y, w, h, decor = {}, t = 0) {
-  const u = Math.min(w, h);
+export function drawDecor(ctx, x, y, w, h, decor = {}, t = 0, size = 1) {
+  const u = Math.min(w, h) * size;
   const lanternArt = decorFrame('lantern');
   if (decor.lantern && lanternArt) {
     for (const lx of [x + w * 0.04, x + w * 0.96]) drawFrame(ctx, lanternArt, lx, y + u * 0.12 + Math.sin(t * 1.5 + lx) * 2, u * 0.14, u * 0.24, { anchor: 'center' });
@@ -435,7 +438,7 @@ export function drawMeter(ctx, x, y, w, h, v, { kid = false, label = '', flash =
   ctx.lineWidth = Math.max(3, h * 0.22); ctx.strokeStyle = flash ? '#ff3b3b' : '#2b2140'; ctx.lineCap = 'round'; ctx.stroke();
   ctx.beginPath(); ctx.arc(px, y - h * 0.45, h * 0.28, 0, TAU); ctx.fillStyle = flash ? '#ff3b3b' : '#2b2140'; ctx.fill();
   if (label) {
-    ctx.fillStyle = '#2b2140'; ctx.font = `900 ${Math.round(h * 0.75)}px system-ui, "Noto Sans KR", sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = '#2b2140'; ctx.font = `900 ${Math.round(h * 0.75)}px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
     ctx.fillText(label, x, y - h * 0.65);
   }
   ctx.restore();

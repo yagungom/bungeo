@@ -11,6 +11,7 @@ import { Speaker } from './speech.js';
 import { FoldWatch, FlipWatch } from './fold.js';
 import { loadArt } from './sprites.js';
 import { MODES, SHOP_ITEMS } from './config.js';
+import { drawShopPic } from './stall.js';
 
 const params = new URLSearchParams(location.search);
 const canvas = $('#game');
@@ -44,10 +45,20 @@ game.decor = decorOf(shop);
 function show(name) {
   $$('.screen').forEach((s) => s.classList.toggle('on', s.id === `scr-${name}`));
   document.body.dataset.screen = name;
+  placeStall();
+}
+// 첫 화면·꾸미기에서 가게 그림이 들어갈 자리를 재서 캔버스에 알려 줌
+function placeStall() {
+  const shopOpen = document.body.dataset.screen === 'shop', title = $('#scr-title'), was = title.classList.contains('on');
+  if (!shopOpen) title.classList.add('on');          // 팝업이 떠 있어도 자리는 첫 화면 기준
+  const r = $(shopOpen ? '#shop-scene' : '#title-scene').getBoundingClientRect(), c = canvas.getBoundingClientRect();
+  if (!was && !shopOpen) title.classList.remove('on');
+  const pad = shopOpen ? 0.12 : 0.05;
+  game.idleBox = { x: r.left - c.left, y: r.top - c.top + r.height * pad, w: r.width, h: r.height * (1 - pad - 0.03) };
 }
 
 // ── 화면 크기 ──
-function applyLayout() { game.resize(); }
+function applyLayout() { game.resize(); placeStall(); }
 let layoutRaf = 0;
 function queueLayout() { cancelAnimationFrame(layoutRaf); layoutRaf = requestAnimationFrame(applyLayout); }
 window.addEventListener('resize', queueLayout);
@@ -60,7 +71,7 @@ fold.on('fold', () => {
   game.folded = true;
   flipper.pause(0.9);              // 접는 동작이 뒤집기로 잡히지 않게
   if (game.state === 'play') game.closeMold('fold');
-  if (document.body.dataset.screen === 'title') renderSetup();
+  if (['title', 'setup'].includes(document.body.dataset.screen)) renderFoldNote();
   queueLayout();
 });
 fold.on('unfold', (darkSec) => {
@@ -76,23 +87,33 @@ setInterval(() => { if (game.debug) game.debugText = `${fold.debugText()} · 회
 // ── 시작 화면 ──
 function renderSetup() {
   $$('#mode-row .seg-btn').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === settings.mode)));
-  $('#team').value = settings.team || '';
-  $('#wallet').textContent = `🪙 ${formatNum(shop.wallet)}`;
-  $('#fold-note').classList.toggle('ok', foldSeen && settings.fold);
-  $('#fold-sub').textContent = foldSeen && settings.fold ? '이 폰은 접기가 잘 돼요. 접으면 틀이 덮여요!' : '폰을 접어야 틀이 덮여요. 안 접히는 폰은 손잡이를 톡톡!';
+  $('#team').value = settings.team || ''; $('#team-err').textContent = '';
+}
+function renderFoldNote() {
+  const ok = foldSeen && settings.fold;
+  $('#fold-note').classList.toggle('ok', ok);
+  $('#fold-sub').textContent = ok ? '이 폰은 접으면 틀이 덮여요!' : '안 접히는 폰은 손잡이를 톡톡!';
+}
+function renderTitle() {
+  $('#wallet').textContent = `모은 동전 ${formatNum(shop.wallet)}개`;
+  game.shopName = validateName(settings.team || '').ok ? settings.team : '';   // 간판에 가게 이름
+  renderFoldNote();
 }
 $('#team').addEventListener('input', () => { $('#team-err').textContent = ''; });
-$('#team').addEventListener('change', (e) => { settings.team = e.target.value.trim().slice(0, 12); saveSettings(); });
-$$('#mode-row .seg-btn').forEach((b) => b.addEventListener('click', () => { settings.mode = b.dataset.mode; saveSettings(); applySettings(); renderSetup(); }));
+const saveTeam = () => { settings.team = $('#team').value.trim().slice(0, 12); saveSettings(); };
+$('#team').addEventListener('change', saveTeam);
+$$('#mode-row .seg-btn').forEach((b) => b.addEventListener('click', () => { settings.mode = b.dataset.mode; saveTeam(); applySettings(); renderSetup(); }));
 
 function goTitle() {
   sound.stopBgm(); sound.sizzle(false); speaker.stop();
   releaseWake();
   game.idleSky = ['morning', 'noon', 'afternoon', 'evening', 'night'][new Date().getHours() < 10 ? 0 : new Date().getHours() < 14 ? 1 : new Date().getHours() < 17 ? 2 : new Date().getHours() < 20 ? 3 : 4];
   game.showIdle();
-  renderSetup();
+  renderTitle();
   show('title');
 }
+$('#btn-open').addEventListener('click', () => { sound.unlock(); renderSetup(); show('setup'); });
+$('#setup-back').addEventListener('click', () => { saveTeam(); renderTitle(); show('title'); });
 
 let team = '';
 function readTeam() {
@@ -104,7 +125,7 @@ function readTeam() {
 
 let session = null;
 async function startDay() {
-  if (!readTeam()) return;
+  if (!readTeam()) { if (document.body.dataset.screen !== 'setup') { show('setup'); $('#team').focus(); } return; }
   saveSettings(); applySettings();
   sound.unlock(); speaker.unlock();
   if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -126,24 +147,24 @@ async function recordResult(r) {
   const note = $('#res-online'); note.className = 'res-online';
   lastResult = { team, mode: r.mode, score: r.coins };
   addLocal({ team, mode: r.mode, score: r.coins, stars: r.stars, served: r.served, log: r.log });
-  if (!online.enabled) { note.textContent = '💾 이 기기에 기록했어요'; return; }
-  note.textContent = '🌐 온라인 랭킹에 등록하는 중…';
+  if (!online.enabled) { note.textContent = '이 기기에 기록했어요'; return; }
+  note.textContent = '온라인 랭킹에 등록하는 중…';
   try {
     const s = await session;
     if (!s || s.err) throw s?.err || new Error('offline');
     const res = await online.submit(s.id, { score: r.coins, log: r.log });
-    if (res?.ok) { note.textContent = `🎉 오늘 ${formatNum(res.rank)}등 (기록 ${formatNum(res.count)}개 중)`; note.classList.add('good'); }
-    else note.textContent = `💾 이 기기에만 기록 · ${errorText(res?.reason)}`;
-  } catch (e) { note.textContent = `💾 이 기기에만 기록 · ${errorText(e?.code || e?.message)}`; }
+    if (res?.ok) { note.textContent = `오늘 ${formatNum(res.rank)}등 (기록 ${formatNum(res.count)}개 중)`; note.classList.add('good'); }
+    else note.textContent = `이 기기에만 기록했어요. ${errorText(res?.reason)}`;
+  } catch (e) { note.textContent = `이 기기에만 기록했어요. ${errorText(e?.code || e?.message)}`; }
 }
 game.on('over', (r) => {
   shop.wallet += r.coins; saveShop(shop);
   recordResult(r);
-  $('#res-title').textContent = `🪙 ${formatNum(r.coins)}동전 벌었어요!`;
-  const parts = [`손님 ${r.served}/${r.total}명`, `별 ${r.stars}개`];
-  if (r.left) parts.push(`그냥 간 손님 ${r.left}명`);
-  $('#res-stats').textContent = parts.join(' · ');
-  $('#res-wallet').textContent = `모은 동전 ${formatNum(shop.wallet)}개 — 가게를 꾸며 볼까요?`;
+  $('#res-title').textContent = formatNum(r.coins);
+  $('#res-msg').textContent = r.left ? `손님 ${r.left}명은 기다리다 갔어요. 내일은 더 빨리!` : r.stars >= r.total * 2 ? '손님들이 또 온대요!' : '모두 맛있게 먹었대요!';
+  $('#res-cust').textContent = `${r.served}/${r.total}명`;
+  $('#res-stars').textContent = `${r.stars}개`;
+  $('#res-wallet').textContent = `${formatNum(shop.wallet)}개`;
   releaseWake();
   setTimeout(() => { if (game.state === 'over') show('result'); }, 1200);
 });
@@ -163,19 +184,19 @@ document.addEventListener('visibilitychange', () => {
 
 // ── 가게 꾸미기 ──
 let shopFrom = 'title';
-function openShop(from) { shopFrom = from; game.showIdle(); renderShop(); show('shop'); }
+function openShop(from) { shopFrom = from; game.showIdle(); game.shopName = validateName(settings.team || '').ok ? settings.team : '붕어빵 가게'; show('shop'); renderShop(); }
 function renderShop() {
-  $('#shop-wallet').textContent = `🪙 ${formatNum(shop.wallet)}`;
+  $('#shop-wallet').textContent = `동전 ${formatNum(shop.wallet)}개`;
   const grid = $('#shop-grid'); grid.replaceChildren();
   const owned = (k) => shop.owned.includes(k);
   const on = (it) => (it.group === 'awning' ? shop.awning === it.key : owned(it.key) && !(shop.off || []).includes(it.key));
-  const items = [{ key: 'default', group: 'awning', emoji: '🟧', label: '주황 천막', cost: 0 }, ...SHOP_ITEMS];
+  const items = [{ key: 'default', group: 'awning', label: '주황 천막', cost: 0 }, ...SHOP_ITEMS];
   for (const it of items) {
     const have = it.cost === 0 || owned(it.key);
     const btn = el('button', { type: 'button', class: `shop-item${on(it) ? ' on' : ''}${have ? ' have' : ''}`, 'aria-pressed': String(on(it)) },
-      el('span', { class: 'emo', text: it.emoji }),
+      el('canvas', { class: 'pic', 'aria-hidden': 'true' }),
       el('span', { class: 'nm', text: it.label }),
-      el('span', { class: 'st', text: have ? (on(it) ? '쓰는 중' : '넣기') : `🪙 ${it.cost}` }));
+      el('span', { class: 'st', text: have ? (on(it) ? '쓰는 중' : '넣기') : `동전 ${it.cost}개` }));
     if (!have && shop.wallet < it.cost) btn.classList.add('poor');
     btn.addEventListener('click', () => {
       if (!have) {
@@ -184,21 +205,23 @@ function renderShop() {
         if (it.group === 'awning') shop.awning = it.key;
       } else if (it.group === 'awning') shop.awning = it.key;
       else { shop.off = shop.off || []; const i = shop.off.indexOf(it.key); if (i >= 0) shop.off.splice(i, 1); else shop.off.push(it.key); sound.tick(); }
-      saveShop(shop); game.decor = decorOf(shop); renderShop(); renderSetup();
+      saveShop(shop); game.decor = decorOf(shop); renderShop();
     });
     grid.append(btn);
+    drawShopPic(btn.querySelector('.pic'), it);
   }
+  placeStall();
 }
 $('#btn-shop').addEventListener('click', () => { sound.unlock(); openShop('title'); });
 $('#btn-res-shop').addEventListener('click', () => openShop('result'));
-$('#shop-back').addEventListener('click', () => { if (shopFrom === 'result') goTitle(); else { renderSetup(); show('title'); } });
+$('#shop-back').addEventListener('click', () => { if (shopFrom === 'result') goTitle(); else { renderTitle(); show('title'); } });
 
 // ── 랭킹 화면 ──
-const MODE_TABS = Object.entries(MODES).map(([value, m]) => ({ value, label: `${m.emoji} ${m.label}` }));
+const MODE_TABS = Object.entries(MODES).map(([value, m]) => ({ value, label: m.label }));
 const PERIODS = [{ value: 'day', label: '오늘' }, { value: 'week', label: '이번 주' }, { value: 'month', label: '이번 달' }];
 const scopes = () => [
-  { value: 'online', label: online.enabled ? '🌐 전체' : '🌐 전체 (준비 중)', disabled: !online.enabled },
-  { value: 'local', label: '🏠 우리 기기' },
+  { value: 'online', label: online.enabled ? '전체' : '전체 (준비 중)', disabled: !online.enabled },
+  { value: 'local', label: '우리 기기' },
 ];
 function makeTabs(box, items, current, onChange) {
   box.replaceChildren(); box.setAttribute('role', 'tablist');
@@ -241,16 +264,16 @@ $('#help-back').addEventListener('click', () => show('title'));
 $('#btn-settings').addEventListener('click', () => {
   $('#set-sfx').checked = settings.sfx; $('#set-voice').checked = settings.voice;
   $('#set-motion').checked = settings.motion; $('#set-fold').checked = settings.fold; $('#set-debug').checked = settings.debug;
-  $('#set-online').textContent = online.enabled ? '켜짐 ✅' : '꺼짐 (config.js 설정 필요)';
+  $('#set-online').textContent = online.enabled ? '켜짐' : '꺼짐';
   $('#set-voice-credit').textContent = speaker.credit || (speaker.supported ? '기기 음성' : '없음');
-  $('#btn-clear-local').textContent = '지우기'; clearArmed = false;
+  $('#btn-clear-local').textContent = '이 기기 기록 지우기'; clearArmed = false;
   show('settings');
 });
-$('#settings-back').addEventListener('click', () => { renderSetup(); show('title'); });
+$('#settings-back').addEventListener('click', () => { renderTitle(); show('title'); });
 let clearArmed = false;
 $('#btn-clear-local').addEventListener('click', (e) => {
   if (!clearArmed) { clearArmed = true; e.target.textContent = '정말 지울까요? 한 번 더'; return; }
-  clearLocal(); clearArmed = false; e.target.textContent = '지웠어요 ✅';
+  clearLocal(); clearArmed = false; e.target.textContent = '지웠어요';
 });
 for (const k of ['sfx', 'voice', 'motion', 'fold', 'debug']) {
   $(`#set-${k}`).addEventListener('change', (e) => { settings[k] = e.target.checked; saveSettings(); applySettings(); if (k === 'motion' && settings.motion) flipper.request(); });
@@ -314,4 +337,4 @@ goTitle();
 if (params.has('test')) window.__bg = { game, settings, fold, flipper, show, startDay, openRanking, openShop, get shop() { return shop; }, set shop(v) { shop = v; } };
 
 // Codex 그림이 있으면 불러와서 씀 (없으면 코드 그림 그대로)
-loadArt();
+loadArt(() => { if (document.body.dataset.screen === 'shop') renderShop(); });

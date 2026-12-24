@@ -3,19 +3,19 @@
 import { BREADS, FILLINGS, STAGES, RULES, MODES, CUSTOMERS } from './config.js';
 import { drawFrame, fillFrame } from './sprites.js';
 import {
-  TAU, clamp, rr, drawBread, drawCustomer, drawBag, drawSky, drawAwning, drawSign, drawDecor,
+  TAU, clamp, rr, FONT, drawBread, drawCustomer, drawBag, drawSky, drawAwning, drawDecor,
   drawMeter, drawStar, drawCoin, drawSteam, drawSticker, cookColor,
 } from './art.js';
 import {
   IRON, STEEL, WOOD, breadBox, drawWell, drawBatter, drawDollop, drawPlate, drawLidBump, drawHinge, drawHandle, drawStove, drawPlanks, drawCoolingRack,
 } from './iron.js';
+import { drawStall } from './stall.js';
 import * as L from './lines.js';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const irand = (a, b) => Math.floor(rand(a, b + 1));
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const keyOf = (bread, filling) => `${bread}:${filling}`;
-const FONT = 'system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
 const INK = '#2b2140';
 
 export class Game {
@@ -27,6 +27,7 @@ export class Game {
     this.state = 'idle';            // idle(시작 화면 뒤 가게) · intro · play · over
     this.modeKey = 'normal'; this.mode = MODES.normal;
     this.decor = {};
+    this.idleBox = null; this.idleSky = 'afternoon'; this.shopName = '';   // 첫 화면 가게 그림
     this.folded = false;            // 바깥 화면(접힘)으로 보는 중
     this.foldReady = false;         // 이 기기가 접히는 걸 봤음 → '접어서 닫아요' 안내
     this.debug = false; this.debugText = '';
@@ -732,34 +733,33 @@ export class Game {
     if (stroke) { ctx.lineWidth = size * 0.18; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.strokeText(str, x, y); }
     ctx.fillStyle = color; ctx.fillText(str, x, y);
   }
-  _button(id, r, label, fn, { color = '#fff', on = false, icon = null, disabled = false, size = 0 } = {}) {
+  _button(id, r, label, fn, { color = '#fff', edge = '#ecd3b0', ink = '#4a2511', on = false, icon = null, disabled = false, size = 0 } = {}) {
     const ctx = this.ctx;
     ctx.save();
     ctx.globalAlpha = disabled ? 0.45 : 1;
-    const lw = Math.max(2, Math.min(r.w, r.h) * 0.06);
-    rr(ctx, r.x, r.y + lw, r.w, r.h - lw, Math.min(r.h, r.w) * 0.28); ctx.fillStyle = INK; ctx.fill();
-    rr(ctx, r.x, r.y, r.w, r.h - lw, Math.min(r.h, r.w) * 0.28); ctx.fillStyle = on ? '#ffd93d' : color; ctx.fill();
-    ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke();
+    // 화면 버튼과 같은 모양: 테두리 없는 알약 + 아래 두께
+    const lw = Math.max(3, Math.min(r.w, r.h) * 0.1), rad = (r.h - lw) / 2;
+    rr(ctx, r.x, r.y + lw, r.w, r.h - lw, rad); ctx.fillStyle = edge; ctx.fill();
+    rr(ctx, r.x, r.y, r.w, r.h - lw, rad); ctx.fillStyle = on ? '#ffc928' : color; ctx.fill();
     if (icon) icon(r);
-    if (label && icon) this._text(label, r.x + r.h * 0.74, r.y + r.h * 0.47, size || Math.min(r.h * 0.38, r.w * 0.22), { align: 'left', maxW: r.w - r.h * 0.86 });
-    else if (label) this._text(label, r.x + r.w / 2, r.y + r.h * 0.47, size || Math.min(r.h * 0.38, r.w * 0.22), { maxW: r.w * 0.9 });
+    if (label && icon) this._text(label, r.x + r.h * 0.74, r.y + r.h * 0.47, size || Math.min(r.h * 0.38, r.w * 0.22), { color: ink, align: 'left', maxW: r.w - r.h * 0.86 });
+    else if (label) this._text(label, r.x + r.w / 2, r.y + r.h * 0.47, size || Math.min(r.h * 0.42, r.w * 0.22), { color: ink, maxW: r.w * 0.88 });
     ctx.restore();
     if (!disabled) this.regions.push({ ...r, id, fn });
   }
 
   _drawHud(r) {
     const ctx = this.ctx, u = this.L.u;
-    ctx.fillStyle = 'rgba(43,33,64,0.85)'; ctx.fillRect(r.x, r.y, r.w, r.h);
-    const icons = { morning: '🌅', noon: '☀️', afternoon: '🌤️', evening: '🌇', night: '🌙' };
+    ctx.fillStyle = '#4a2511'; ctx.fillRect(r.x, r.y, r.w, r.h);
     const fs = Math.min(r.h * 0.52, u * 4.6);
-    this._text(`${icons[this.stage.key]} ${this.stage.label}`, r.x + r.h * 1.25, r.y + r.h / 2, fs, { color: '#fff', align: 'left', maxW: r.w * 0.45 });
+    this._text(this.stage.label, r.x + r.h * 1.25, r.y + r.h / 2, fs, { color: '#fff', align: 'left', maxW: r.w * 0.45 });
     const done = this.served + this.left;
     const right = r.x + r.w - u * 2;
     this._text(`${this.coins}`, right, r.y + r.h / 2, fs, { color: '#ffd23f', align: 'right' });
     ctx.font = `900 ${Math.round(fs)}px ${FONT}`;
     const cw = ctx.measureText(`${this.coins}`).width;
     drawCoin(ctx, right - cw - fs * 0.7, r.y + r.h / 2, fs * 0.45);
-    this._text(`손님 ${Math.min(done + 1, this.custTotal)}/${this.custTotal}`, right - cw - fs * 1.4, r.y + r.h / 2, fs * 0.8, { color: '#d9cdea', align: 'right' });
+    this._text(`손님 ${Math.min(done + 1, this.custTotal)}/${this.custTotal}`, right - cw - fs * 1.4, r.y + r.h / 2, fs * 0.8, { color: '#ffe6b8', align: 'right' });
   }
 
   _drawCustomerArea(r) {
@@ -869,8 +869,8 @@ export class Game {
     const y = r.y + r.h - btnH - r.h * 0.05;
     const w = Math.min(r.w * 0.86, u * 34);
     const x = r.x + (r.w - w) / 2;
-    if (!this.bag.packed) this._button('pack', { x, y, w, h: btnH }, box ? '상자 닫기' : '봉투 접기', () => this.pack(), { disabled: !items.length, color: '#fff3c4' });
-    else this._button('give', { x, y, w, h: btnH }, '손님께 드리기', () => this.give(), { color: '#ff9eb5' });
+    if (!this.bag.packed) this._button('pack', { x, y, w, h: btnH }, box ? '상자 닫기' : '봉투 접기', () => this.pack(), { disabled: !items.length, color: '#ffc928', edge: '#c98b00' });
+    else this._button('give', { x, y, w, h: btnH }, '손님께 드리기', () => this.give(), { color: '#ea4b2f', edge: '#ad2f1a', ink: '#fff' });
   }
 
   _drawMold(r) {
@@ -1021,7 +1021,7 @@ export class Game {
 
   _drawHint(r) {
     const ctx = this.ctx, u = this.L.u;
-    ctx.fillStyle = '#2b2140'; ctx.fillRect(r.x, r.y, r.w, r.h);
+    ctx.fillStyle = '#4a2511'; ctx.fillRect(r.x, r.y, r.w, r.h);
     this._text(this.hintText(), r.x + r.w / 2, r.y + r.h / 2, Math.min(r.h * 0.42, u * 4), { color: '#fff', maxW: r.w * 0.94 });
   }
   hintText() {
@@ -1045,7 +1045,7 @@ export class Game {
   _drawIntro() {
     const ctx = this.ctx, W = this.W, H = this.H, u = this.L.u;
     const k = clamp(this.introT / RULES.INTRO_SEC, 0, 1);
-    ctx.fillStyle = `rgba(20,12,50,${0.55 * Math.min(1, k * 3)})`; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(74,34,10,${0.55 * Math.min(1, k * 3)})`; ctx.fillRect(0, 0, W, H);
     const s = 1 + Math.max(0, k - 0.8) * 2;
     ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(s, s);
     this._text(this.stage.label, 0, -u * 4, u * 11, { color: '#ffd23f', stroke: INK });
@@ -1129,25 +1129,9 @@ export class Game {
     }
   }
 
-  // 시작 화면 뒤: 가게 앞 풍경 + 장식 + 김 나는 붕어빵
+  // 첫 화면·꾸미기 뒤: 붕어빵 가게. idleBox = 화면에서 가게를 보여 줄 자리 (main.js 가 넣어 줌)
   _drawIdle() {
-    const ctx = this.ctx, W = this.W, H = this.H, u = Math.min(W, H) / 100;
-    const keys = ['morning', 'noon', 'afternoon', 'evening', 'night'];
-    drawSky(ctx, 0, 0, W, H, this.idleSky || 'afternoon', this.t);
-    // 가게
-    const sw = Math.min(W * 0.92, H * 1.25), sh = Math.min(H * 0.62, sw * 0.7);
-    const sx = (W - sw) / 2, sy = H - sh;
-    ctx.fillStyle = '#c98a55'; ctx.fillRect(sx, sy + sh * 0.25, sw, sh * 0.75);
-    ctx.fillStyle = '#5a3b2a'; ctx.fillRect(sx + sw * 0.06, sy + sh * 0.32, sw * 0.88, sh * 0.36);
-    // 진열된 붕어빵
-    for (let i = 0; i < 6; i++) {
-      const bx = sx + sw * (0.16 + i * 0.135), by = sy + sh * 0.56;
-      drawBread(ctx, ['bungeo', 'ingeo', 'gukhwa', 'bungeo', 'gyeran', 'ingeo'][i], bx, by, sw * 0.11, { cook: 1, filling: ['red', 'cream', 'red', 'sweet', 'egg', 'choco'][i], sticker: false });
-      drawSteam(ctx, bx, by - sw * 0.03, sw * 0.07, this.t + i * 0.4, 0.6);
-    }
-    ctx.fillStyle = '#a86c3e'; ctx.fillRect(sx, sy + sh * 0.68, sw, sh * 0.06);
-    drawAwning(ctx, sx - sw * 0.03, sy + sh * 0.14, sw * 1.06, sh * 0.16, this.decor);
-    drawDecor(ctx, sx, sy + sh * 0.3, sw, sh * 0.42, this.decor, this.t);
-    void keys;
+    const box = this.idleBox || { x: 0, y: this.H * 0.4, w: this.W, h: this.H * 0.35 };
+    drawStall(this.ctx, this.W, this.H, box, { sky: this.idleSky, t: this.t, decor: this.decor, name: this.shopName });
   }
 }

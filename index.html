@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#ff8a3d">
+  <meta name="theme-color" content="#f07a1c">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="맛있는 붕어빵">
@@ -15,6 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/fx.css">
   <script type="module" src="js/main.js"></script>
@@ -27,51 +28,70 @@
     <canvas id="game" aria-label="게임 화면"></canvas>
 
     <div id="ui">
-      <!-- 시작 화면 -->
-      <section id="scr-title" class="screen">
-        <button type="button" class="btn btn-sm fs-btn fs-title" data-fs aria-label="전체화면"></button>
+      <!-- 첫 화면 -->
+      <section id="scr-title" class="screen passthrough">
         <div class="title-corner">
           <button type="button" class="btn btn-sm" data-portal aria-label="게임 목록" title="게임 목록">🏠</button>
-          <button type="button" class="btn btn-sm" id="btn-rank" aria-label="랭킹">🏆<span class="t"> 랭킹</span></button>
-          <button type="button" class="btn btn-sm" id="btn-help" aria-label="하는 법">❓<span class="t"> 하는 법</span></button>
-          <button type="button" class="btn btn-sm" id="btn-settings" aria-label="설정">⚙️<span class="t"> 설정</span></button>
+          <button type="button" class="btn btn-sm" id="btn-rank">랭킹</button>
+          <button type="button" class="btn btn-sm" id="btn-help">하는 법</button>
+          <button type="button" class="btn btn-sm" id="btn-settings">설정</button>
+          <button type="button" class="btn btn-sm fs-btn" data-fs aria-label="전체화면"></button>
         </div>
-        <div class="setup">
-          <div class="logo">
-            <h1><span class="l1">맛있는</span><span class="l2">붕어빵</span></h1>
+        <div class="title-main">
+          <div class="title-top">
+            <h1 class="logo" aria-label="맛있는 붕어빵">
+              <span class="sub">맛있는</span>
+              <span class="big"><span class="ch c1">붕</span><span class="ch c2">어</span><span class="ch c3">빵</span></span>
+            </h1>
             <p class="tagline" data-rotate="손님이 말한 *개수*만큼 담아요|*팥·슈크림·고구마·초코* 골라 넣기|붕어빵·잉어빵·국화빵·*계란빵*">폰을 <b>접어서</b> 굽고, <b>휙</b> 뒤집어요</p>
           </div>
-          <div class="card setup-card">
+          <!-- 이 자리에 가게 그림이 그려져요 (js/stall.js) -->
+          <div class="title-scene" id="title-scene"></div>
+          <div class="title-bottom">
             <div class="fold-only" id="fold-note" role="note">
               <span class="fold-pic" aria-hidden="true"><i class="fp-l"></i><i class="fp-r"></i></span>
               <span class="fold-txt"><b>폴드폰 전용 게임이에요</b><span id="fold-sub"></span></span>
             </div>
-            <div class="lbl">난이도</div>
-            <div class="seg seg-sm" id="mode-row" role="radiogroup" aria-label="난이도">
-              <button type="button" class="seg-btn" data-mode="normal" role="radio">🧑 일반</button>
-              <button type="button" class="seg-btn" data-mode="kid" role="radio">🍼 아기 <small>안 타요</small></button>
+            <div class="pick">
+              <button type="button" class="btn btn-mode btn-go" id="btn-open"><span class="m-big">장사 시작!</span><span class="m-small">난이도 고르고 가게 열기</span></button>
+              <button type="button" class="btn btn-mode" id="btn-shop"><span class="m-big">가게 꾸미기</span><span class="m-small" id="wallet"></span></button>
             </div>
-            <label for="team" class="lbl">🏆 가게 이름 <small>(랭킹용 · 실명 대신 별명)</small></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 난이도·가게 이름 -->
+      <section id="scr-setup" class="screen dim">
+        <div class="card">
+          <h2>어떤 가게를 열까요?</h2>
+          <div class="seg" id="mode-row" role="radiogroup" aria-label="난이도">
+            <button type="button" class="seg-btn" data-mode="normal" role="radio"><b>일반</b><small>늦게 꺼내면 타요, 주문도 많아요</small></button>
+            <button type="button" class="seg-btn" data-mode="kid" role="radio"><b>아기</b><small>안 타요, 손님이 기다려 줘요</small></button>
+          </div>
+          <div class="field">
+            <label for="team" class="lbl">가게 이름 <small>랭킹에 올라가요. 실명 말고 별명으로!</small></label>
             <input id="team" class="tn-name" maxlength="12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="예: 튼튼이네 가게" aria-describedby="team-err" enterkeyhint="done">
             <div id="team-err" class="err" aria-live="polite"></div>
-            <button type="button" class="btn btn-primary btn-big" id="btn-start">🐟 장사 시작!</button>
-            <button type="button" class="btn btn-shop" id="btn-shop">🎨 가게 꾸미기 <span class="wallet" id="wallet"></span></button>
           </div>
-          <p class="privacy">🔒 랭킹에는 가게 이름·번 동전·별만 올라가요 · 로그인 없음</p>
+          <div class="row">
+            <button type="button" class="btn" id="setup-back">뒤로</button>
+            <button type="button" class="btn btn-primary btn-big" id="btn-start">가게 열기!</button>
+          </div>
+          <p class="privacy">랭킹에는 가게 이름·번 동전·별만 올라가요. 로그인은 없어요</p>
         </div>
       </section>
 
       <section id="scr-play" class="screen passthrough">
         <div class="corner-controls">
-          <button type="button" class="btn btn-round" id="btn-pause" title="일시정지" aria-label="일시정지">⏸</button>
+          <button type="button" class="btn btn-round" id="btn-pause" aria-label="잠깐 멈춤">II</button>
         </div>
       </section>
 
       <section id="scr-pause" class="screen dim">
-        <div class="card center-card">
-          <h2>잠깐 쉬어요 ☕</h2>
+        <div class="card">
+          <h2>잠깐 쉬어요</h2>
           <p class="muted">틀은 식지 않게 그대로 기다려요</p>
-          <div class="row">
+          <div class="col">
             <button type="button" class="btn btn-primary btn-big" id="btn-resume">계속하기</button>
             <button type="button" class="btn" id="btn-quit">가게 문 닫기</button>
           </div>
@@ -80,30 +100,38 @@
 
       <!-- 결과 -->
       <section id="scr-result" class="screen dim">
-        <div class="card center-card result-card">
-          <div class="res-title" id="res-title" data-countup></div>
-          <div class="res-stats" id="res-stats" data-countup></div>
-          <div class="res-wallet" id="res-wallet"></div>
-          <div class="res-online" id="res-online" aria-live="polite"></div>
+        <div class="card result-card">
+          <p class="r-label">오늘 장사 끝!</p>
+          <p class="r-big"><span id="res-title" data-countup>0</span><span class="r-unit">동전 벌었어요</span></p>
+          <p class="r-msg" id="res-msg"></p>
+          <div class="r-stats">
+            <div><span class="k">손님</span><span class="v" id="res-cust"></span></div>
+            <div><span class="k">별</span><span class="v" id="res-stars"></span></div>
+            <div><span class="k">모은 동전</span><span class="v" id="res-wallet"></span></div>
+          </div>
+          <p class="res-online" id="res-online" aria-live="polite"></p>
           <div class="row">
-            <button type="button" class="btn btn-primary" id="btn-retry">하루 더</button>
-            <button type="button" class="btn" id="btn-res-shop">🎨 꾸미기</button>
-            <button type="button" class="btn" id="btn-res-rank">🏆 랭킹</button>
+            <button type="button" class="btn btn-primary btn-big" id="btn-retry">하루 더!</button>
+            <button type="button" class="btn btn-big btn-yellow" id="btn-res-shop">가게 꾸미기</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="btn-res-rank">랭킹</button>
             <button type="button" class="btn" id="btn-home">처음으로</button>
             <button type="button" class="btn" data-portal>🏠 게임 목록</button>
           </div>
         </div>
       </section>
 
-      <!-- 가게 꾸미기 -->
-      <section id="scr-shop" class="screen dim-light">
+      <!-- 가게 꾸미기: 위에는 진짜 가게가 바로 바뀌어 보이고, 아래 카드에서 고름 -->
+      <section id="scr-shop" class="screen passthrough shop-screen">
+        <div class="shop-scene" id="shop-scene"></div>
         <div class="card shop-card">
-          <div class="shop-top">
-            <button type="button" class="btn btn-sm" id="shop-back">← 뒤로</button>
-            <h2>🎨 가게 꾸미기</h2>
-            <div class="wallet big" id="shop-wallet"></div>
+          <div class="bar-top">
+            <button type="button" class="btn btn-sm" id="shop-back">뒤로</button>
+            <h2>가게 꾸미기</h2>
+            <span class="wallet" id="shop-wallet"></span>
           </div>
-          <p class="muted small">하루 장사로 번 동전을 모아서 사요. 산 물건은 다시 눌러서 넣었다 뺄 수 있어요</p>
+          <p class="muted">산 물건은 다시 눌러 넣었다 뺄 수 있어요</p>
           <div class="shop-grid" id="shop-grid"></div>
         </div>
       </section>
@@ -111,12 +139,13 @@
       <!-- 랭킹 -->
       <section id="scr-ranking" class="screen dim">
         <div class="card rank-card">
-          <div class="rank-top">
-            <button type="button" class="btn btn-sm" id="rank-back">← 뒤로</button>
-            <h2>🏆 랭킹</h2>
-            <div class="tabs small" id="rank-scope"></div>
+          <div class="bar-top">
+            <button type="button" class="btn btn-sm" id="rank-back">뒤로</button>
+            <h2>랭킹</h2>
+            <span class="bar-gap" aria-hidden="true"></span>
           </div>
           <div class="board-tabs">
+            <div class="tabs" id="rank-scope"></div>
             <div class="tabs" id="rank-mode"></div>
             <div class="tabs" id="rank-period"></div>
           </div>
@@ -126,51 +155,54 @@
 
       <!-- 하는 법 -->
       <section id="scr-help" class="screen dim">
-        <div class="card help-card">
-          <h2>이렇게 놀아요 🐟</h2>
+        <div class="card wide">
+          <h2>이렇게 놀아요</h2>
           <div class="fold-warn">
             <b>폴드폰 전용 게임이에요</b>
             <p>폰을 끝까지 접으면 틀이 덮이고, 펴면 열려요. 접히지 않는 폰은 손잡이를 톡톡 눌러 대신할 수 있지만 재미가 덜해요.</p>
-            <p>접었을 때 화면이 꺼지면: 폰 <b>설정 → 디스플레이 → 커버 화면에서 앱 계속 사용</b>을 켜 주세요. 폰을 접고 펼 때는 손가락이 끼지 않게 어른이 옆에서 봐 주세요.</p>
+            <p>접었을 때 화면이 꺼지면 폰 <b>설정 → 디스플레이 → 커버 화면에서 앱 계속 사용</b>을 켜 주세요. 접고 펼 때는 손가락이 끼지 않게 어른이 옆에서 봐 주세요.</p>
           </div>
-          <ol class="help-list">
-            <li><b>🙋 주문</b> 손님이 말풍선과 목소리로 주문해요. "팥 붕어빵 세 개 주세요!" 빵 그림 개수를 세어 봐요.</li>
-            <li><b>🥣 반죽과 소</b> 틀 칸을 톡 누르면 반죽이 주르륵. 아래에서 소(팥·슈크림·고구마·초코)를 고르고 반죽 위를 톡! 고른 소를 한 번 더 누르면 한꺼번에 들어가요.</li>
-            <li><b>📱 틀 닫기</b> 폴드는 <b>폰을 끝까지 접으면</b> 틀이 닫혀요. 바깥 화면에서 굽는 걸 지켜봐요. 다른 폰은 틀 옆 손잡이를 <b>톡톡</b> 두 번.</li>
-            <li><b>🔄 뒤집기</b> 굽기 막대가 <b>초록</b>에 오면 폰을 <b>휙</b> 뒤집었다 돌아와요. 틀을 아래로 쓸어도 돼요. (계란빵은 안 뒤집어요)</li>
-            <li><b>✨ 꺼내기</b> 뒷면도 초록이면 폰을 <b>쫙 펴요</b> (다른 폰은 손잡이 톡톡). 너무 늦으면 타고, 너무 빠르면 덜 익어서 버려요.</li>
-            <li><b>🛍️ 담고 포장</b> 구운 빵을 톡톡 눌러 봉투에 담아요. 하나, 둘, 셋! 다 담았으면 봉투를 접고(아래로 쓸기) 손님께 드려요. 4개부터는 상자예요.</li>
-            <li><b>⭐ 별</b> 맞게 주면 별 하나, 한 번에 맞히면 하나 더, 빨리 주면 또 하나! 번 동전으로 가게를 꾸며요.</li>
-            <li><b>🍼 아기 모드</b> 빵이 타지 않고, 주문은 한 가지 1~3개, 손님이 기다려 줘요. 손잡이도 한 번만 톡.</li>
+          <ol class="help">
+            <li><b>주문.</b> 손님이 말풍선과 목소리로 주문해요. "팥 붕어빵 세 개 주세요!" 빵 그림을 세어 봐요.</li>
+            <li><b>반죽과 소.</b> 주전자를 틀 칸 위로 끌면 반죽이 주르륵. 소 그릇(팥·슈크림·고구마·초코)도 끌어서 얹어요. 톡 눌러도 돼요.</li>
+            <li><b>틀 덮기.</b> <b>폰을 끝까지 접으면</b> 틀이 덮여요. 바깥 화면에서 굽는 걸 지켜봐요. 다른 폰은 손잡이를 톡톡.</li>
+            <li><b>뒤집기.</b> 굽기 막대가 <b>초록</b>에 오면 폰을 <b>휙</b> 뒤집었다 돌아와요. 틀을 아래로 쓸어도 돼요. 계란빵은 안 뒤집어요.</li>
+            <li><b>꺼내기.</b> 뒷면도 초록이면 폰을 <b>쫙 펴요</b>. 너무 늦으면 타고, 너무 빠르면 덜 익어요.</li>
+            <li><b>담고 포장.</b> 구운 빵을 봉투로 끌어 담아요. 하나, 둘, 셋! 다 담으면 봉투를 접어 손님께 드려요. 4개부터는 상자예요.</li>
+            <li><b>별.</b> 맞게 주면 하나, 한 번에 맞히면 하나 더, 빨리 주면 또 하나! 번 동전으로 가게를 꾸며요.</li>
           </ol>
-          <button type="button" class="btn btn-primary" id="help-back">알았어요!</button>
+          <button type="button" class="btn btn-primary btn-big" id="help-back">알겠어요</button>
         </div>
       </section>
 
       <!-- 설정 -->
       <section id="scr-settings" class="screen dim">
-        <div class="card settings-card">
-          <h2>⚙️ 설정</h2>
-          <div class="set-row"><label for="set-sfx">소리 (노래·효과음)</label><input type="checkbox" id="set-sfx" class="toggle"></div>
-          <div class="set-row"><label for="set-voice">손님 목소리</label><input type="checkbox" id="set-voice" class="toggle"></div>
-          <div class="set-row"><label for="set-motion">폰 뒤집기로 틀 뒤집기 <small>(끄면 쓸기만)</small></label><input type="checkbox" id="set-motion" class="toggle"></div>
-          <div class="set-row"><label for="set-fold">폴드 접기로 틀 닫기 <small>(끄면 톡톡만)</small></label><input type="checkbox" id="set-fold" class="toggle"></div>
-          <div class="set-row"><label for="set-debug">접기·센서 숫자 보기 <small>(확인용)</small></label><input type="checkbox" id="set-debug" class="toggle"></div>
-          <div class="row"><button type="button" class="btn btn-primary" id="settings-back">닫기</button></div>
-          <p class="privacy small" id="privacy-text">🔒 온라인 랭킹에 올라가는 것: 가게 이름, 난이도(일반/아기), 번 동전, 손님마다 동전·별 수 · 도배 방지용 접속 IP는 알아볼 수 없게 바꿔 2일만 보관 · 방문 수는 쿠키 없는 익명 통계로만 집계(Vercel) · 로그인·이메일·연락처 수집 안 함 · 폰 기울기 센서는 뒤집기 알아채기에만 쓰고 저장·전송하지 않아요 · 설정·기록·가게 꾸미기는 이 기기에도 저장</p>
-          <div class="set-row"><span>온라인 랭킹</span><b id="set-online"></b></div>
-          <div class="set-row"><span>목소리</span><b id="set-voice-credit"></b></div>
-          <div class="set-row"><span>이 기기 기록 지우기</span><button type="button" class="btn btn-sm" id="btn-clear-local">지우기</button></div>
+        <div class="card">
+          <h2>설정</h2>
+          <label class="tog"><input type="checkbox" id="set-sfx"><span>노래와 효과음</span></label>
+          <label class="tog"><input type="checkbox" id="set-voice"><span>손님 목소리</span></label>
+          <label class="tog"><input type="checkbox" id="set-motion"><span>폰을 뒤집으면 틀도 뒤집기 <small>끄면 쓸어서만</small></span></label>
+          <label class="tog"><input type="checkbox" id="set-fold"><span>폰을 접으면 틀 덮기 <small>끄면 손잡이 톡톡만</small></span></label>
+          <label class="tog"><input type="checkbox" id="set-debug"><span>접기·센서 숫자 보기 <small>확인용</small></span></label>
+          <div class="info">
+            <span>온라인 랭킹 <b id="set-online"></b></span>
+            <span>목소리 <b id="set-voice-credit"></b></span>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="btn-clear-local">이 기기 기록 지우기</button>
+            <button type="button" class="btn btn-primary btn-big" id="settings-back">닫기</button>
+          </div>
+          <p class="privacy" id="privacy-text">온라인 랭킹에 올라가는 것: 가게 이름, 난이도(일반/아기), 번 동전, 손님마다 동전·별 수 · 도배 방지용 접속 IP는 알아볼 수 없게 바꿔 2일만 보관 · 방문 수는 쿠키 없는 익명 통계로만 집계(Vercel) · 로그인·이메일·연락처 수집 안 함 · 폰 기울기 센서는 뒤집기 알아채기에만 쓰고 저장·전송하지 않아요 · 설정·기록·가게 꾸미기는 이 기기에도 저장 · 글꼴: Pretendard</p>
         </div>
       </section>
 
       <!-- 전체화면 안내 (아이폰 등 버튼이 안 되는 환경) -->
       <section id="scr-fsguide" class="screen dim">
-        <div class="card help-card">
+        <div class="card">
           <h2 id="fsguide-title">전체화면</h2>
-          <p id="fsguide-note" class="muted fs-note"></p>
-          <ol id="fsguide-steps" class="help-list"></ol>
-          <button type="button" class="btn btn-primary" id="fsguide-close">알았어요!</button>
+          <p id="fsguide-note" class="muted"></p>
+          <ol id="fsguide-steps" class="help"></ol>
+          <button type="button" class="btn btn-primary btn-big" id="fsguide-close">알겠어요</button>
         </div>
       </section>
     </div>

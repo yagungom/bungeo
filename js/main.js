@@ -60,12 +60,13 @@ fold.on('fold', () => {
   game.folded = true;
   flipper.pause(0.9);              // 접는 동작이 뒤집기로 잡히지 않게
   if (game.state === 'play') game.closeMold('fold');
+  if (document.body.dataset.screen === 'title') renderSetup();
   queueLayout();
 });
-fold.on('unfold', () => {
+fold.on('unfold', (darkSec) => {
   game.folded = false;
   flipper.pause(0.9);
-  if (game.state === 'play' && game.mold.closed) game.openMold('fold');
+  if (game.state === 'play' && game.mold.closed && (!darkSec || game.bakeAway(darkSec))) game.openMold('fold');
   queueLayout();
 });
 fold.on('measure', () => { if (game.debug) game.debugText = `${fold.debugText()} · 회전 ${flipper.peak.toFixed(0)}°${flipper.ok ? '' : ' (센서 없음)'}`; });
@@ -77,7 +78,8 @@ function renderSetup() {
   $$('#mode-row .seg-btn').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === settings.mode)));
   $('#team').value = settings.team || '';
   $('#wallet').textContent = `🪙 ${formatNum(shop.wallet)}`;
-  $('#fold-note').textContent = foldSeen ? '📱 이 폰은 접어서 틀을 닫을 수 있어요!' : '📱 폴드는 접어서, 다른 폰은 톡톡 눌러서 틀을 닫아요';
+  $('#fold-note').classList.toggle('ok', foldSeen && settings.fold);
+  $('#fold-sub').textContent = foldSeen && settings.fold ? '이 폰은 접기가 잘 돼요. 접으면 틀이 덮여요!' : '폰을 접어야 틀이 덮여요. 안 접히는 폰은 손잡이를 톡톡!';
 }
 $('#team').addEventListener('input', () => { $('#team-err').textContent = ''; });
 $('#team').addEventListener('change', (e) => { settings.team = e.target.value.trim().slice(0, 12); saveSettings(); });

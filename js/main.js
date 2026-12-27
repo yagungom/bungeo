@@ -5,6 +5,8 @@ import { addLocal, localBoard, normalizeOnline, clearLocal, loadShop, saveShop }
 import { online, errorText } from './api.js';
 import { renderBoard } from './chart.js';
 import * as fs from './fullscreen.js';
+import { wantsPractice, askPractice } from './coach.js';
+import { startLearn, KEY as LEARN } from './learn.js';
 import { Game } from './game.js';
 import { GameSound } from './sound.js';
 import { Speaker } from './speech.js';
@@ -124,6 +126,7 @@ function readTeam() {
 }
 
 let session = null;
+function endGuide() { game.guide?.close(); game.guide = null; }
 async function startDay() {
   if (!readTeam()) { if (document.body.dataset.screen !== 'setup') { show('setup'); $('#team').focus(); } return; }
   saveSettings(); applySettings();
@@ -135,6 +138,8 @@ async function startDay() {
   show('play');
   applyLayout();
   game.startDay();
+  // 처음이면 첫 손님 빵을 같이 구워 봄
+  endGuide(); if (wantsPractice(LEARN, 'touch')) game.guide = startLearn(game, { host: $('#stage'), mute: () => !settings.voice, onDone: () => { game.guide = null; } });
   session = online.enabled
     ? online.startSession({ mode: settings.mode, team }).then((id) => ({ id }), (err) => ({ err }))
     : null;
@@ -260,6 +265,7 @@ $('#rank-back').addEventListener('click', () => show(rank.from === 'result' ? 'r
 
 // ── 하는 법·설정 ──
 $('#btn-help').addEventListener('click', () => show('help'));
+$('#btn-practice').addEventListener('click', () => { askPractice(); show('title'); });
 $('#help-back').addEventListener('click', () => show('title'));
 $('#btn-settings').addEventListener('click', () => {
   $('#set-sfx').checked = settings.sfx; $('#set-voice').checked = settings.voice;

@@ -30,7 +30,7 @@ export function startLearn(G, opts) {
     { id: 'fill', say: '속을 끌어다 반죽에 넣어요!', now: () => !M().closed, done: () => closed || (slots('batter').length > 0 && slots('batter').every((s) => s.f)),
       finger: () => { const i = M().slots.findIndex((s) => s.s === 'batter' && !s.f), f = G.front && G._nextNeed(G.front)?.filling; return i < 0 ? null : drag(region(`fill-${f}`) || region(`fill-${G.fillingChoices()[0]}`), slot(i)); } },
     { id: fold() ? 'fold' : 'close', say: fold() ? '폰을 접어서 덮어요!' : '뚜껑을 옆으로 쓱 덮어요!', now: () => !M().closed && slots('batter').length > 0, done: () => closed, finger: () => (fold() ? null : swipe(1)()) },
-    { id: 'flip', say: '이제 옆으로 쓱 뒤집어요!', now: cooked, done: () => flipped || (closed && !M().closed), finger: swipe(1) },
+    { id: 'flip', say: '이번엔 옆으로 휙 뒤집어요!', now: cooked, done: () => flipped || (closed && !M().closed), finger: swipe(1) },
     { id: fold() ? 'unfold' : 'open', say: fold() ? '다 익었어요! 폰을 펴요!' : '다 익었어요! 왼쪽으로 쓱 열어요!', now: () => cooked() && !G.flipAnim, done: () => baked || (closed && !M().closed), finger: () => (fold() ? null : swipe(-1)()) },
     { id: 'bag', say: '빵을 봉투로 끌어 담아요!', now: () => G.rack.length > 0 && !G.openAnim, done: () => bagged || over(), finger: () => drag(region('rack0'), region('bag')) },
     { id: 'pack', say: '봉투를 접어요!', now: () => G.bag.items.length > 0 && !G.bag.packed, done: () => G.bag.packed || over(), finger: () => press('pack') },

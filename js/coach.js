@@ -13,7 +13,7 @@ const LINES = { try: '먼저 따라 해 봐요!', good: '잘했어요!', ready: 
 // 소리: 아이폰은 한 번이라도 누를 때 튼 소리 통만 나중에 저절로 틀 수 있어서, 하나를 처음 누를 때 미리 열어 두고 계속 씀
 const player = new Audio();
 let opened = false;
-const open = () => { if (opened) return; opened = true; player.src = DIR + 'silent.mp3'; player.play().catch((e) => { if (e?.name === 'NotAllowedError') opened = false; }); };
+const open = () => { if (opened || !player.paused) return; opened = true; player.src = DIR + 'silent.mp3'; player.play().catch((e) => { if (e?.name === 'NotAllowedError') opened = false; }); };
 for (const type of ['pointerup', 'keydown']) addEventListener(type, open, { capture: true, passive: true });
 function speak(text) {
   try {

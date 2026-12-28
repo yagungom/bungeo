@@ -57,6 +57,13 @@ export class GameSound extends Sound {
       this._noise(0.08, { type: 'highpass', freq: 3000, vol: 0.2, when: 0.2 });
     });
   }
+  // 손맛: 낮은 '퍽' 위에 짧은 '착' (p = 세기 0~1). 다른 소리와 겹쳐서 맞는 느낌을 더함
+  pow(p = 0.5) {
+    this.sfx(() => {
+      this.tone(150 + p * 50, 0.1 + p * 0.06, { type: 'sine', vol: 0.2 + p * 0.25, slide: 55 });
+      this._noise(0.05, { type: 'highpass', freq: 3000, vol: 0.1 + p * 0.14 });
+    });
+  }
   pour() { this.sfx(() => this._noise(0.28, { type: 'lowpass', freq: 900, slideTo: 300, q: 0.6, vol: 0.3 })); }
   plop(n = 0) { this.sfx(() => this.tone(midi(60 + (n % 5) * 2), 0.12, { type: 'sine', vol: 0.25, slide: midi(55) })); }
   crack() { this.sfx(() => { this._noise(0.05, { type: 'highpass', freq: 3500, vol: 0.4 }); this._noise(0.06, { type: 'highpass', freq: 2500, vol: 0.3, when: 0.06 }); }); }

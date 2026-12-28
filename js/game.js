@@ -11,6 +11,7 @@ import {
 } from './iron.js';
 import { drawStall } from './stall.js';
 import * as L from './lines.js';
+import { Juice } from './juice.js';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const irand = (a, b) => Math.floor(rand(a, b + 1));
@@ -33,6 +34,7 @@ export class Game {
     this.debug = false; this.debugText = '';
     this.t = 0; this.last = 0; this.raf = 0; this.paused = false;
     this.regions = [];
+    this.juice = new Juice({ ink: INK }); // 완성·포장 순간 손맛 (js/juice.js)
     this.fx = [];                   // 떠오르는 글자·별·동전
     this.ptr = null; this.lastTap = { t: 0, x: 0, y: 0 };
     this.resetDay();
@@ -181,7 +183,7 @@ export class Game {
     const m = this.mold, sl = m.slots[i];
     if (this.state !== 'play' || m.closed || !sl || sl.s !== 'empty') return false;
     sl.s = 'batter'; sl.f = null; sl.a = 0; sl.b = 0; sl.pt = this.t;
-    this.sound.pour(); this._pop(i, '주르륵');
+    this.sound.pour(); this._pop(i, '주르륵'); { const p = this._slotPos(i); this.juice.chips(p.x, p.y, { c: '#fff1c9', n: 6, v: 0.5, kinds: 2 }); }
     if (this.kid) this._applyFilling(sl, i);
     return true;
   }
@@ -282,7 +284,7 @@ export class Game {
     m.closed = true; m.down = 'a'; m.closedAt = this.t; m.flips = 0;
     this.closeAnim = 1;
     this.prompted.flip = this.prompted.open = false;
-    this.sound.clang(false);
+    this.sound.clang(false); this.sound.pow(0.6); this.juice.kick(0.55, Math.PI / 2); this.juice.buzz(18);
     this.sound.sizzle(true, 0);
     return true;
   }
@@ -326,6 +328,7 @@ export class Game {
         this.fx.push({ kind: 'fly', item, x: pos.x, y: pos.y, s: pos.s, t: -k * 0.08, life: 0.5 });
         this.sound.popOut(k++);
         if (q === 'perfect') this.fx.push({ kind: 'spark', x: pos.x, y: pos.y, t: 0, life: 0.7 });
+        this.juice.hit(pos.x, pos.y, { c: q === 'perfect' ? '#ffd23f' : '#ff9a3c', p: q === 'perfect' ? 0.35 : 0.2, r: pos.s * 0.42, pow: false, k: 0.5 });
       }
       sl.s = 'empty'; sl.f = null; sl.a = sl.b = 0;
     });
@@ -426,7 +429,10 @@ export class Game {
     const cx = this.L.cust.x + this.L.cust.w * 0.3, cy = this.L.cust.y + this.L.cust.h * 0.4;
     for (let i = 0; i < stars; i++) this.fx.push({ kind: 'star', x: cx + (i - 1) * 40, y: cy, t: -i * 0.18, life: 1.2 });
     this.fx.push({ kind: 'coin', x: cx, y: cy + 40, n: coins, t: 0, life: 1.3 });
-    this.sound.coin(coins);
+    this.sound.coin(coins); this.sound.pow(0.4);
+    this.juice.hit(cx, cy, { c: '#ffd23f', p: 0.6, pow: false, k: 0.5 }); // 손님이 받아 들고 기뻐함
+    { const h = this.L.hud; this.juice.fly(cx, cy, h.x + h.w - this.L.u * 5, h.y + h.h / 2, { n: Math.min(6, 2 + stars) }); }
+    this.juice.buzz(20);
     for (let i = 0; i < stars; i++) setTimeout(() => this.sound.star(i), 200 + i * 180);
   }
   _leaveSad(cust) {
@@ -462,7 +468,7 @@ export class Game {
   }
 
   update(dt) {
-    this.t += dt;
+    this.t += dt; this.juice.update(dt);
     this.flipAnim = Math.max(0, this.flipAnim - dt * 2);
     this.closeAnim = Math.max(0, this.closeAnim - dt * 4);
     this.openAnim = Math.max(0, this.openAnim - dt * 4);
@@ -680,6 +686,7 @@ export class Game {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     this.regions = [];
+    this.juice.fit(W, H); this.juice.push(ctx);
     if (this.state === 'idle') { this._drawIdle(); return; }
     if (this.folded) { this._drawCover(); this._drawFx(); this._drawDebug(); return; }
     const L0 = this.L;
@@ -692,7 +699,7 @@ export class Game {
     this._drawTools(L0.tools);
     this._drawRack(L0.rack);
     this._drawHint(L0.hint);
-    this._drawFx();
+    this._drawFx(); this.juice.draw(ctx);
     this._drawDragCursor();
     if (this.state === 'intro') this._drawIntro();
     this._drawDebug();

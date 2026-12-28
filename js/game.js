@@ -458,6 +458,7 @@ export class Game {
     const dt = Math.max(0, Math.min(0.1, (now - this.last) / 1000)); this.last = now;
     if (!this.paused) this.update(dt);
     this.draw();
+    if (!this.paused) this.guide?.update(dt); // 첫 손님 따라 하기 (js/learn.js). 버튼 자리를 알아야 해서 그린 다음에
   }
 
   update(dt) {

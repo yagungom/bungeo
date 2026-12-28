@@ -72,3 +72,11 @@
 - 빌드 없는 정적 사이트(ES 모듈). 그림은 모두 코드로 그려요(`js/art.js`, 틀·조리대는 `js/iron.js`), 실제 캐릭터·상표 없음.
 - 보안: CSP `script-src 'self'`, 사용자 입력은 textContent로만. 센서 값은 기기 안에서만 쓰고 보내지 않아요.
 - 그림: 지금은 코드 그림. Codex(GPT)가 `docs/CODEX.md`·`docs/PROMPTS.md` 대로 `assets/` 에 그림을 넣으면 게임이 알아서 바꿔 써요(`js/sprites.js`). 무쇠 틀 홈과 반죽은 빵 그림을 다른 색으로 찍어서 만들어요(`js/iron.js` stamped). 아이콘도 그때 바꿔요.
+
+## 따라 하기
+
+처음 할 때 한 번, 첫 손님 빵을 굽는 동안 손가락 그림이 지금 할 일을 차례대로 보여 주고 말해 준다. 진짜 장사 그대로이다. '하는 법'의 [따라 하기]를 누르면 다시 볼 수 있다.
+
+- `js/learn.js`: 이 게임에서 따라 할 동작과 말. 조작을 바꾸면 여기도 같이 고친다
+- `js/coach.js`·`css/coach.css`·`js/guide-kid.js`: 모든 무브잼 게임이 같이 쓰는 틀. 여기서 고치지 말고 appagames `tools/coach/` 에서 고친 뒤 `sync.mjs` 로 복사한다
+- `assets/voice/coach/`: 말소리(MeloTTS). 말을 고치면 appagames `tools/coach/voice.py` 로 다시 만든다
